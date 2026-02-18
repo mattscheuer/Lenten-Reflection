@@ -1,0 +1,3134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenten Mindfulness — A Season of Grace</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* =============================================
+   CSS CUSTOM PROPERTIES
+   ============================================= */
+:root {
+  /* Light theme - parchment & liturgical purple */
+  --bg-primary: #f7f3ed;
+  --bg-secondary: #efe9df;
+  --bg-card: #faf7f2;
+  --bg-card-hover: #f5f0e8;
+  --text-primary: #2c2318;
+  --text-secondary: #6b5a47;
+  --text-muted: #9c8b78;
+  --accent-purple: #5c3d6e;
+  --accent-purple-light: #7a5490;
+  --accent-gold: #b8932a;
+  --accent-gold-light: #d4aa45;
+  --accent-rose: #8b4a4a;
+  --border: rgba(92, 61, 110, 0.15);
+  --border-gold: rgba(184, 147, 42, 0.3);
+  --shadow-soft: 0 4px 24px rgba(44, 35, 24, 0.08);
+  --shadow-card: 0 2px 16px rgba(44, 35, 24, 0.06);
+  --cross-color: rgba(92, 61, 110, 0.06);
+
+  /* Spacing */
+  --radius: 12px;
+  --radius-sm: 6px;
+
+  /* Typography scale */
+  --text-xs: 0.7rem;
+  --text-sm: 0.85rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.7rem;
+  --text-3xl: 2.2rem;
+
+  /* Font scale multiplier for large text */
+  --font-scale: 1;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1520;
+  --bg-secondary: #221d2a;
+  --bg-card: #261f30;
+  --bg-card-hover: #2e2740;
+  --text-primary: #ede6d8;
+  --text-secondary: #b8a99a;
+  --text-muted: #7d6f62;
+  --accent-purple: #a07cc0;
+  --accent-purple-light: #c09de0;
+  --accent-gold: #d4aa45;
+  --accent-gold-light: #e8c560;
+  --accent-rose: #c47070;
+  --border: rgba(160, 124, 192, 0.2);
+  --border-gold: rgba(212, 170, 69, 0.25);
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.2);
+  --cross-color: rgba(160, 124, 192, 0.05);
+}
+
+[data-large-text="true"] {
+  --font-scale: 1.2;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  font-size: calc(16px * var(--font-scale));
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Lato', sans-serif;
+  font-weight: 300;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.7;
+  transition: background 0.4s ease, color 0.4s ease;
+  overflow-x: hidden;
+}
+
+/* =============================================
+   BACKGROUND CROSS MOTIF
+   ============================================= */
+body::before {
+  content: '';
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 90vw);
+  height: min(600px, 90vw);
+  background:
+    linear-gradient(var(--cross-color) 0%, var(--cross-color) 100%) center/8px 100% no-repeat,
+    linear-gradient(var(--cross-color) 0%, var(--cross-color) 100%) center/100% 8px no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.7;
+}
+
+/* =============================================
+   LAYOUT WRAPPER
+   ============================================= */
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+  gap: 12px;
+}
+
+.header-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-xl) * var(--font-scale));
+  font-weight: 700;
+  color: var(--accent-purple);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.header-subtitle {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.icon-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 15px;
+}
+.icon-btn:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  background: var(--bg-card-hover);
+}
+.icon-btn.active {
+  background: var(--accent-purple);
+  color: #fff;
+  border-color: var(--accent-purple);
+}
+
+/* =============================================
+   PROGRESS BAR
+   ============================================= */
+.progress-section {
+  margin-bottom: 28px;
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.progress-label {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.progress-count {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--accent-gold);
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-gold));
+  border-radius: 2px;
+  transition: width 1s ease;
+}
+
+.progress-dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.progress-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--border);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.progress-dot.done { background: var(--accent-gold); }
+.progress-dot.today { background: var(--accent-purple); transform: scale(1.4); }
+.progress-dot:hover { transform: scale(1.3); }
+
+/* =============================================
+   DATE & DAY INDICATOR
+   ============================================= */
+.day-indicator {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.day-number-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  border-radius: var(--radius);
+  background: var(--accent-purple);
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(92, 61, 110, 0.3);
+}
+
+.day-num {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-2xl) * var(--font-scale));
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+}
+
+.day-word {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.day-info {
+  flex: 1;
+}
+
+.day-date {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-xl) * var(--font-scale));
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.day-liturgical {
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--accent-gold);
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+
+/* =============================================
+   QUOTE CARD
+   ============================================= */
+.quote-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+  animation: fadeSlideUp 0.7s ease both;
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.quote-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 4px; height: 100%;
+  background: linear-gradient(180deg, var(--accent-purple), var(--accent-gold));
+  border-radius: 4px 0 0 4px;
+}
+
+.quote-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-purple);
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+
+.quote-category-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+}
+
+.quote-mark {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  line-height: 0.4;
+  color: var(--accent-gold);
+  opacity: 0.25;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.quote-text {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-xl) * var(--font-scale));
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.quote-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quote-author {
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+
+.quote-author span {
+  color: var(--accent-purple);
+  font-weight: 400;
+}
+
+.share-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.share-btn:hover {
+  color: var(--accent-purple);
+  border-color: var(--accent-purple);
+}
+
+/* ACT THEME PILL */
+.act-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(92, 61, 110, 0.08);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.1em;
+  color: var(--accent-purple);
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+[data-theme="dark"] .act-theme {
+  background: rgba(160, 124, 192, 0.1);
+}
+
+/* =============================================
+   REFLECTION PROMPTS
+   ============================================= */
+.prompts-section {
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.7s ease 0.15s both;
+}
+
+.section-label {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prompt-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+.prompt-chip:hover {
+  border-color: var(--accent-purple);
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+.prompt-chip::before {
+  content: '→';
+  color: var(--accent-gold);
+  font-size: calc(var(--text-base) * var(--font-scale));
+  flex-shrink: 0;
+}
+
+/* =============================================
+   JOURNAL
+   ============================================= */
+.journal-section {
+  animation: fadeSlideUp 0.7s ease 0.25s both;
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 140px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-base) * var(--font-scale));
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.7;
+  resize: vertical;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.journal-textarea::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.journal-textarea:focus {
+  border-color: var(--accent-purple);
+  box-shadow: 0 0 0 3px rgba(92, 61, 110, 0.1);
+}
+
+.journal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.journal-meta {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-muted);
+}
+
+.save-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-purple);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 9px 20px;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.save-btn:hover {
+  background: var(--accent-purple-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(92, 61, 110, 0.3);
+}
+.save-btn:active { transform: translateY(0); }
+
+.save-confirm {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--accent-gold);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.save-confirm.show { opacity: 1; }
+
+/* =============================================
+   CALENDAR DRAWER
+   ============================================= */
+.calendar-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 20px;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  cursor: pointer;
+  margin: 28px 0 0;
+  transition: all 0.2s ease;
+}
+.calendar-toggle:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+}
+.calendar-toggle .chevron {
+  transition: transform 0.3s ease;
+  font-size: 11px;
+}
+.calendar-toggle.open .chevron { transform: rotate(180deg); }
+
+.calendar-drawer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+}
+.calendar-drawer.open { max-height: 2000px; }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 6px;
+  padding: 16px 0 4px;
+}
+
+.cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 80px;
+  text-align: center;
+  gap: 2px;
+}
+.cal-day:hover {
+  border-color: var(--accent-purple);
+  background: var(--bg-card-hover);
+}
+.cal-day.today {
+  border-color: var(--accent-purple);
+  background: rgba(92, 61, 110, 0.08);
+}
+.cal-day.special {
+  border-color: var(--accent-gold);
+}
+.cal-day.has-entry::after {
+  content: '';
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  margin-top: 3px;
+  display: block;
+}
+.cal-day-num {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1;
+}
+.cal-day-date {
+  font-size: 0.58rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+.cal-day-liturgical {
+  font-size: 0.58rem;
+  color: var(--text-secondary);
+  line-height: 1.3;
+  margin-top: 3px;
+  padding: 0 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: italic;
+}
+.cal-day.special .cal-day-liturgical { color: var(--accent-gold); font-style: normal; font-weight: 700; }
+.cal-day.today .cal-day-num { color: var(--accent-purple); }
+.cal-day.special .cal-day-num { color: var(--accent-gold); }
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.app-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+.footer-text {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  line-height: 1.8;
+}
+.footer-cross {
+  font-size: 1.4rem;
+  color: var(--accent-purple);
+  opacity: 0.4;
+  display: block;
+  margin-bottom: 8px;
+}
+
+/* =============================================
+   EXPORT BUTTON
+   ============================================= */
+.export-section {
+  margin-top: 28px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.export-info {
+  text-align: left;
+}
+
+.export-title {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.export-subtitle {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  color: var(--accent-gold);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius-sm);
+  padding: 9px 18px;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.export-btn:hover {
+  background: var(--accent-gold);
+  color: #fff;
+  border-color: var(--accent-gold);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(184, 147, 42, 0.25);
+}
+.export-btn:active { transform: translateY(0); }
+.export-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+  box-shadow: none;
+}
+
+/* =============================================
+   OUTSIDE LENT STATE
+   ============================================= */
+.outside-lent {
+  text-align: center;
+  padding: 48px 24px;
+  animation: fadeSlideUp 0.7s ease both;
+}
+.outside-lent-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+.outside-lent h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-2xl) * var(--font-scale));
+  color: var(--accent-purple);
+  margin-bottom: 12px;
+}
+.outside-lent p {
+  font-size: calc(var(--text-base) * var(--font-scale));
+  color: var(--text-secondary);
+  max-width: 440px;
+  margin: 0 auto 24px;
+  line-height: 1.7;
+}
+.preview-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent-purple);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 24px;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.preview-btn:hover {
+  background: var(--accent-purple-light);
+  transform: translateY(-1px);
+}
+
+/* =============================================
+   TOP NAV BAR
+   ============================================= */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(44, 35, 24, 0.08);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+[data-theme="dark"] .top-nav {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+.nav-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Row 1: tabs */
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 0;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  border: none;
+  background: none;
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: var(--accent-purple); background: var(--bg-secondary); }
+.nav-tab.active {
+  color: var(--accent-purple);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-bottom: 1px solid var(--bg-primary);
+  font-weight: 700;
+  margin-bottom: -1px;
+}
+[data-theme="dark"] .nav-tab.active { border-bottom-color: var(--bg-primary); }
+
+.nav-tab-icon { font-size: 13px; }
+
+/* Row 2: day navigation */
+.nav-day-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0 8px;
+  border-top: 1px solid var(--border);
+}
+
+.nav-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.nav-arrow:hover:not(:disabled) {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  background: var(--bg-secondary);
+}
+.nav-arrow:disabled { opacity: 0.28; cursor: default; }
+
+.nav-day-label {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--text-primary);
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  text-align: center;
+}
+
+.nav-today-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border-gold);
+  background: none;
+  color: var(--accent-gold);
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-today-btn:hover {
+  background: var(--accent-gold);
+  color: #fff;
+  border-color: var(--accent-gold);
+}
+.nav-today-btn.is-today {
+  background: var(--accent-gold);
+  color: #fff;
+  border-color: var(--accent-gold);
+}
+
+/* Week jump select */
+.nav-week-select {
+  padding: 4px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-family: 'Lato', sans-serif;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+  flex-shrink: 0;
+  max-width: 130px;
+}
+.nav-week-select:focus { outline: none; border-color: var(--accent-purple); }
+
+/* Push page content below the fixed nav */
+body { padding-top: 96px; }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  .app-wrapper { padding: 0 16px 60px; }
+  .quote-card { padding: 24px 20px; }
+  .day-indicator { gap: 12px; }
+  .day-number-wrap { width: 54px; height: 54px; }
+  .day-num { font-size: calc(var(--text-xl) * var(--font-scale)); }
+  .quote-text { font-size: calc(var(--text-lg) * var(--font-scale)); }
+  .calendar-grid { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .header-title { font-size: calc(var(--text-lg) * var(--font-scale)); }
+  .nav-day-label { font-size: calc(var(--text-xs) * var(--font-scale)); }
+  .nav-week-select { max-width: 90px; }
+  .nav-tab span:not(.nav-tab-icon) { display: none; }
+  body { padding-top: 104px; }
+}
+
+/* =============================================
+   SHARE TOAST
+   ============================================= */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--accent-purple);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 24px;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  letter-spacing: 0.05em;
+  box-shadow: 0 8px 24px rgba(92, 61, 110, 0.4);
+  transition: transform 0.3s ease;
+  z-index: 100;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* =============================================
+   AMBIENT SOUND BUTTON
+   ============================================= */
+.ambient-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 6px;
+}
+.ambient-btn:hover, .ambient-btn.active {
+  color: var(--accent-purple);
+  border-color: var(--accent-purple);
+}
+
+/* =============================================
+   READINGS SECTION
+   ============================================= */
+.readings-section {
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.7s ease 0.1s both;
+}
+
+.readings-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reading-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.reading-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  gap: 10px;
+}
+.reading-header:hover { background: var(--bg-card-hover); }
+
+.reading-ref {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-weight: 500;
+  color: var(--accent-purple);
+}
+
+.reading-type {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.reading-chevron {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.25s ease;
+  flex-shrink: 0;
+}
+.reading-item.open .reading-chevron { transform: rotate(180deg); }
+
+.reading-text {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.2s ease;
+  padding: 0 14px;
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  border-top: 0 solid var(--border);
+}
+.reading-item.open .reading-text {
+  max-height: 500px;
+  padding: 12px 14px 14px;
+  border-top: 1px solid var(--border);
+}
+
+.nabre-note {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  margin-top: 8px;
+  display: block;
+  font-style: normal;
+}
+
+/* =============================================
+   SAINT SECTION
+   ============================================= */
+.saint-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.7s ease 0.12s both;
+}
+
+.saint-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.saint-icon {
+  font-size: 1.6rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.saint-meta { flex: 1; }
+
+.saint-name {
+  font-family: 'Playfair Display', serif;
+  font-size: calc(var(--text-base) * var(--font-scale));
+  font-weight: 500;
+  color: var(--accent-gold);
+  line-height: 1.2;
+}
+
+.saint-type {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.saint-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-top: 4px;
+  font-weight: 400;
+}
+.saint-type-badge.usccb {
+  background: rgba(184, 147, 42, 0.12);
+  border: 1px solid rgba(184, 147, 42, 0.3);
+  color: var(--accent-gold);
+}
+.saint-type-badge.superseded {
+  background: rgba(92, 61, 110, 0.08);
+  border: 1px solid rgba(92, 61, 110, 0.2);
+  color: var(--accent-purple);
+}
+.saint-type-badge.inspiration {
+  background: rgba(156, 139, 120, 0.1);
+  border: 1px solid rgba(156, 139, 120, 0.25);
+  color: var(--text-muted);
+}
+[data-theme="dark"] .saint-type-badge.usccb {
+  background: rgba(212, 170, 69, 0.12);
+  border-color: rgba(212, 170, 69, 0.25);
+}
+[data-theme="dark"] .saint-type-badge.inspiration {
+  background: rgba(125, 111, 98, 0.15);
+  border-color: rgba(125, 111, 98, 0.3);
+}
+
+.saint-role {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.saint-bio {
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* =============================================
+   ACT CONNECTION SECTION
+   ============================================= */
+.act-connection-section {
+  background: linear-gradient(135deg, rgba(92, 61, 110, 0.06), rgba(184, 147, 42, 0.04));
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent-purple);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  animation: fadeSlideUp 0.7s ease 0.18s both;
+}
+
+[data-theme="dark"] .act-connection-section {
+  background: linear-gradient(135deg, rgba(160, 124, 192, 0.08), rgba(212, 170, 69, 0.05));
+}
+
+.act-connection-label {
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-purple);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.act-connection-text {
+  font-size: calc(var(--text-sm) * var(--font-scale));
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* =============================================
+   FAST BADGE
+   ============================================= */
+.fast-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(139, 74, 74, 0.08);
+  border: 1px solid rgba(139, 74, 74, 0.2);
+  color: var(--accent-rose);
+  border-radius: 4px;
+  padding: 3px 10px;
+  font-size: calc(var(--text-xs) * var(--font-scale));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  width: fit-content;
+}
+
+/* =============================================
+   SMOOTH TRANSITIONS
+   ============================================= */
+.quote-card, .prompts-section, .journal-section,
+.readings-section, .saint-section, .act-connection-section {
+  transition: opacity 0.4s ease;
+}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV BAR -->
+<nav class="top-nav" id="topNav" aria-label="Main navigation">
+  <div class="nav-inner">
+
+    <!-- Row 1: Tabs -->
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-tab active" id="tabReflection" role="tab" aria-selected="true" onclick="switchTab('reflection')">
+        <span class="nav-tab-icon">✝</span>
+        <span>Reflection</span>
+      </button>
+      <button class="nav-tab" id="tabCalendar" role="tab" aria-selected="false" onclick="switchTab('calendar')">
+        <span class="nav-tab-icon">☽</span>
+        <span>Calendar</span>
+      </button>
+      <button class="nav-tab" id="tabJournal" role="tab" aria-selected="false" onclick="switchTab('journal')">
+        <span class="nav-tab-icon">✦</span>
+        <span>Journal</span>
+      </button>
+    </div>
+
+    <!-- Row 2: Day navigation -->
+    <div class="nav-day-row">
+      <button class="nav-arrow" id="navPrev" onclick="navDay(-1)" aria-label="Previous day">&#8592;</button>
+
+      <select class="nav-week-select" id="navWeekSelect" onchange="navToWeek(this.value)" aria-label="Jump to week">
+        <option value="0">Week 1</option>
+        <option value="7">Week 2</option>
+        <option value="14">Week 3</option>
+        <option value="21">Week 4</option>
+        <option value="28">Week 5</option>
+        <option value="39">Holy Week</option>
+      </select>
+
+      <span class="nav-day-label" id="navDayLabel">Day 1</span>
+
+      <button class="nav-today-btn" id="navTodayBtn" onclick="navToToday()" aria-label="Jump to today">
+        &#9679; Today
+      </button>
+
+      <button class="nav-arrow" id="navNext" onclick="navDay(1)" aria-label="Next day">&#8594;</button>
+    </div>
+
+  </div>
+</nav>
+
+<div class="app-wrapper">
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-brand">
+      <div class="header-title">✝ Lenten Mindfulness</div>
+      <div class="header-subtitle">A Season of Grace · 2026</div>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="largeTextBtn" title="Large text" aria-label="Toggle large text">A+</button>
+      <button class="icon-btn" id="darkModeBtn" title="Dark mode" aria-label="Toggle dark mode">☽</button>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTENT -->
+  <main id="appMain"></main>
+
+  <!-- CALENDAR TOGGLE -->
+  <button class="calendar-toggle" id="calendarToggle" aria-expanded="false">
+    <span>Lenten Calendar</span>
+    <span class="chevron">▼</span>
+  </button>
+  <div class="calendar-drawer" id="calendarDrawer">
+    <div class="calendar-grid" id="calendarGrid"></div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="export-section" id="exportSection">
+    <div class="export-info">
+      <div class="export-title">Download Your Journal</div>
+      <div class="export-subtitle" id="exportSubtitle">Loading entries…</div>
+    </div>
+    <button class="export-btn" id="exportBtn" onclick="exportJournal()">
+      ↓ Download as PDF
+    </button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="app-footer">
+    <span class="footer-cross">✝</span>
+    <p class="footer-text">
+      This app is for personal reflection and does not replace spiritual direction or professional care.<br>
+      Journal entries are saved locally on your device only.
+    </p>
+  </footer>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* =============================================
+   LENTEN DATA — 46 days (Feb 18 – Apr 4, 2026)
+   ============================================= */
+const LENT_START = new Date(2026, 1, 18);  // February 18, 2026
+const LENT_END   = new Date(2026, 3, 4);   // April 4, 2026
+
+// READINGS SOURCE: Roman Catholic Lectionary for Mass (NAB/NABRE), 
+// as used in the Dioceses of the United States. 2026 = Weekday Year II, Sunday Cycle A.
+// Readings verified against USCCB liturgical calendar.
+// Scripture text from New American Bible, Revised Edition (NABRE),
+// © 2010, 1991, 1986, 1970 Confraternity of Christian Doctrine.
+
+const lentDays = [
+
+// ── WEEK 1 ───────────────────────────────────────────────────────────────────
+
+{ // Day 1 – ASH WEDNESDAY, Feb 18
+  liturgical: "Ash Wednesday",
+  special: true,
+  fast: "Day of fast & abstinence",
+  category: "Faith · ACT",
+  actTheme: "Values",
+  quote: "Rend your hearts, not your garments. God is not looking for the performance of piety — only the honest opening of what is within.",
+  source: "Joel 2:13 · ACT Values",
+  readings: {
+    first: { ref: "Joel 2:12-18", text: "Even now, says the LORD, return to me with your whole heart, with fasting, weeping, and mourning. Rend your hearts, not your garments, and return to the LORD, your God, for he is gracious and merciful." },
+    psalm: { ref: "Psalm 51:3-4, 5-6, 12-13, 14, 17", text: "Have mercy on me, God, in your goodness; in your abundant compassion blot out my offense. Thoroughly wash away my guilt; and from my sin cleanse me." },
+    second: { ref: "2 Corinthians 5:20–6:2", text: "We implore you on behalf of Christ: be reconciled to God. For our sake he made him to be sin who did not know sin, so that we might become the righteousness of God in him. … Behold, now is a very acceptable time; behold, now is the day of salvation." },
+    gospel: { ref: "Matthew 6:1-6, 16-18", text: "Take care not to perform righteous deeds in order that people may see them… your Father who sees in secret will repay you." },
+  },
+  saint: { name: "No Particular Memorial", feastType: "Ash Wednesday", died: null, role: "Universal Observance" },
+  saintInfo: "Ash Wednesday is observed by all Catholics worldwide. It is not assigned a saint's memorial, as the entire day is a universal fast and day of penance. The ashes, made from palms of the previous Palm Sunday, mark us with the cross and remind us of our mortality and God's mercy.",
+  actConnection: "Today's readings invite an honest look at what truly matters — our heart before God, not appearances before others. In ACT, this is Values work: stripping away the performance and asking what you most want your brief life to stand for.",
+  reflectionPrompts: ["What do you most want this Lenten season to change in you?", "Where have you been performing goodness rather than living it?", "What is one value you want to act from more fully this season?"],
+},
+
+{ // Day 2 – Thu after Ash Wed, Feb 19
+  liturgical: "Thursday after Ash Wednesday",
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "Whoever wishes to save his life will lose it — but whoever loses his life for my sake will save it. Take up your cross today, one breath at a time.",
+  source: "Luke 9:24 · Present-Moment Awareness",
+  readings: {
+    first: { ref: "Deuteronomy 30:15-20", text: "I have set before you today life and prosperity, death and doom… Choose life, then, that you and your descendants may live, by loving the LORD, your God, obeying his voice, and holding fast to him." },
+    psalm: { ref: "Psalm 1:1-2, 3, 4, 6", text: "Blessed is the man who does not walk in the counsel of the wicked… but delights in the law of the LORD and meditates on his law day and night." },
+    gospel: { ref: "Luke 9:22-25", text: "If anyone wishes to come after me, he must deny himself and take up his cross daily and follow me. For whoever wishes to save his life will lose it, but whoever loses his life for my sake will save it." },
+  },
+  saint: { name: "Bl. John of Fiesole (Fra Angelico)", feastType: "For Inspiration · Not on USCCB Calendar", died: "1455", role: "Priest, Painter" },
+  saintInfo: "Fra Angelico was a Dominican friar and master painter whose works — including the frescoes of San Marco in Florence — were praised as expressions of divine beauty. Pope John Paul II beatified him in 1982, calling him a man of deep prayer whose art was itself an act of worship. He painted on his knees.",
+  actConnection: "Deuteronomy's call to 'choose life' echoes ACT's Committed Action: living each day in alignment with your deepest values, even when it costs something. The cross is not the obstacle to a meaningful life — it is often the path.",
+  reflectionPrompts: ["What does 'choosing life' mean for you today, practically?", "What is one small committed action that aligns with your values this week?", "Where are you being called to take up something difficult with willingness?"],
+},
+
+{ // Day 3 – Fri after Ash Wed, Feb 20
+  liturgical: "Friday after Ash Wednesday",
+  fast: "Day of abstinence",
+  category: "ACT",
+  actTheme: "Committed Action",
+  quote: "Is this the fast I desire — to bow your head like a bulrush? No: loose the bonds of injustice, share your bread. Fasting without action is theatre.",
+  source: "Isaiah 58:5-7 · Committed Action",
+  readings: {
+    first: { ref: "Isaiah 58:1-9a", text: "Is this the manner of fasting I wish, of keeping a day of penance: that a man bow his head like a bulrush and lie in sackcloth and ashes? Do you call this a fast, a day acceptable to the LORD? This, rather, is the fasting that I wish: releasing those bound unjustly… sharing your bread with the hungry." },
+    psalm: { ref: "Psalm 51:3-4, 5-6, 18-19", text: "Have mercy on me, God, in your goodness… A broken, humbled heart, O God, you will not scorn." },
+    gospel: { ref: "Matthew 9:14-15", text: "The days will come when the bridegroom is taken away from them, and then they will fast." },
+  },
+  saint: { name: "Ss. Jacinta & Francisco Marto", feastType: "Feast day Feb 20 · Superseded by Lent", died: "1919–1920", role: "Visionaries of Fátima" },
+  saintInfo: "Francisco and Jacinta Marto were the two youngest Fátima visionaries, canonized in 2017 by Pope Francis. They were children — Francisco died at 11, Jacinta at 10 — who embraced suffering with remarkable willingness, offering their pain for sinners. They are the youngest non-martyr saints in modern history.",
+  actConnection: "Isaiah's God is blunt: interior fasting without exterior action is empty performance. This is the heart of ACT's committed action — values only become real in behavior. The fast God desires isn't about what you abstain from; it's about what you move toward: loosing bonds, feeding the hungry, sheltering the homeless. Your values are revealed not by what you feel, but by what you do.",
+  reflectionPrompts: ["What concrete action is your faith calling you toward this Lent — not just a feeling or intention?", "Where have you substituted inner sentiment for outer service?", "What one act of justice or care could you commit to this week?"],
+},
+
+{ // Day 4 – Sat after Ash Wed, Feb 21
+  liturgical: "Saturday after Ash Wednesday — Opt. Mem. of Saint Peter Damian, Bishop and Doctor of the Church",
+  fast: null,
+  category: "Faith",
+  actTheme: "Compassion",
+  quote: "Love your neighbor as yourself. Begin with yourself — with gentleness, not judgment.",
+  source: "Matthew 22:39 · Self-Compassion",
+  readings: {
+    first: { ref: "Isaiah 58:9b-14", text: "If you remove from your midst oppression, false accusation and malicious speech; if you bestow your bread on the hungry and satisfy the afflicted… then light shall rise for you in the darkness." },
+    psalm: { ref: "Psalm 86:1-2, 3-4, 5-6", text: "Teach me your way, LORD, that I may walk in your truth… you, Lord, are good and forgiving, most merciful to all who call on you." },
+    gospel: { ref: "Luke 5:27-32", text: "Jesus said to them, 'Those who are healthy do not need a physician, but the sick do. I have not come to call the righteous to repentance but sinners.'" },
+  },
+  saint: { name: "St. Peter Damian", feastType: "Optional Commemoration (USCCB)", died: "1072", role: "Bishop, Doctor of the Church" },
+  saintInfo: "Peter Damian was a Benedictine monk, reformer, and Doctor of the Church known for his austere asceticism and passionate reform of Church corruption. Despite his severity with others, he was deeply compassionate with the poor. His writings on monastic life and penance remain influential.",
+  actConnection: "Jesus dines with sinners — deliberately. He meets people in their exact brokenness, not after they've cleaned up. Self-compassion in ACT means applying to yourself the same gentle understanding you would offer a dear friend who is struggling.",
+  reflectionPrompts: ["How do you speak to yourself when you fail?", "Who in your life needs you to simply 'show up' without fixing them?", "Can you practice treating yourself as Jesus treated the tax collectors — with welcome?"],
+},
+
+{ // Day 5 – 1st Sunday of Lent, Feb 22
+  liturgical: "First Sunday of Lent",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Defusion",
+  quote: "Jesus was led into the desert — not to escape his thoughts, but to see them for what they were: passing voices, not truth.",
+  source: "Matthew 4:1 · Cognitive Defusion",
+  readings: {
+    first: { ref: "Genesis 2:7-9; 3:1-7", text: "The serpent said to the woman, 'You certainly will not die! God knows well that when you eat of it your eyes will be opened and you will be like gods, who know good and evil.' The woman saw that the tree was good for food and pleasing to the eyes… so she took some of its fruit and ate it." },
+    psalm: { ref: "Psalm 51:3-4, 5-6, 12-13, 17", text: "A clean heart create for me, God; renew within me a steadfast spirit." },
+    second: { ref: "Romans 5:12-19", text: "Where sin increased, grace overflowed all the more, so that, as sin reigned in death, grace also might reign through justification for eternal life through Jesus Christ our Lord." },
+    gospel: { ref: "Matthew 4:1-11", text: "Jesus was led by the Spirit into the desert to be tempted by the devil… 'You shall worship the Lord, your God, and him alone shall you serve.'" },
+  },
+  saint: { name: "The Chair of St. Peter (Feb 22)", feastType: "Feast Feb 22 · Superseded by Sunday", died: "64 AD", role: "Apostle, First Pope" },
+  saintInfo: "February 22 is the Feast of the Chair of St. Peter — not a feast of a particular saint but of Peter's authority as first among the apostles. The 'chair' (cathedra) symbolizes his role as teacher and shepherd. When this feast falls on Sunday, the Sunday liturgy takes precedence, but the feast is noted.",
+  actConnection: "The desert temptations are a masterclass in cognitive defusion. The devil presents compelling thoughts ('turn these stones to bread'), and Jesus neither suppresses them nor obeys them. He names them and returns to his values. This is exactly what ACT teaches us to do with our most persuasive unhelpful thoughts.",
+  reflectionPrompts: ["What 'desert temptations' — compelling but unhelpful thoughts — visit you often?", "Can you notice a thought today without becoming it?", "What is the deepest truth you return to when your mind is loud?"],
+},
+
+{ // Day 6 – Mon 1st Week, Feb 23
+  liturgical: "Monday of the First Week of Lent — Opt. Mem. of Saint Polycarp, Bishop and Martyr",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "What matters most to you? Let that answer guide your first step today, however small.",
+  source: "ACT · Values Clarification",
+  readings: {
+    first: { ref: "Leviticus 19:1-2, 11-18", text: "Be holy, for I, the LORD, your God, am holy. You shall not steal. You shall not lie or speak falsely to one another… You shall love your neighbor as yourself. I am the LORD." },
+    psalm: { ref: "Psalm 19:8, 9, 10, 15", text: "The law of the LORD is perfect, refreshing the soul… More desirable than gold, than a hoard of purest gold." },
+    gospel: { ref: "Matthew 25:31-46", text: "'Lord, when did we see you hungry and feed you, or thirsty and give you drink?'… 'Amen, I say to you, whatever you did for one of the least brothers of mine, you did for me.'" },
+  },
+  saint: { name: "St. Polycarp", feastType: "Optional Commemoration (USCCB)", died: "c. 155", role: "Bishop, Martyr" },
+  saintInfo: "Polycarp was Bishop of Smyrna and a direct disciple of the Apostle John. When ordered to renounce Christ or be burned, he replied: 'Eighty-six years I have served him, and he has done me no wrong. How can I blaspheme my King and Savior?' He is a model of values-consistent living under the ultimate pressure.",
+  actConnection: "Matthew 25 is one of the most direct values-clarification passages in all of Scripture. Jesus doesn't ask what you believed — he asks what you did for the hungry, thirsty, stranger, and imprisoned. In ACT, values are only real when they show up in behavior.",
+  reflectionPrompts: ["Who are the 'least' in your immediate world who need your attention?", "What value showed up in your actions yesterday?", "Like Polycarp, is there something you would not renounce even under pressure?"],
+},
+
+{ // Day 7 – Tue 1st Week, Feb 24
+  liturgical: "Tuesday of the First Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Present Moment",
+  quote: "Thy kingdom come — not someday, but in this breath, this moment, this willingness to open.",
+  source: "Matthew 6:10 · Present-Moment Awareness",
+  readings: {
+    first: { ref: "Isaiah 55:10-11", text: "Just as from the heavens the rain and snow come down and do not return there till they have watered the earth… so shall my word be that goes forth from my mouth; it shall not return to me empty, but shall do what pleases me, achieving the end for which I sent it." },
+    psalm: { ref: "Psalm 34:4-5, 6-7, 16-17, 18-19", text: "I sought the LORD, and he answered me, delivered me from all my fears. Look to him and be radiant, and your faces may not blush with shame." },
+    gospel: { ref: "Matthew 6:7-15", text: "'Our Father in heaven, hallowed be your name, your kingdom come, your will be done, on earth as in heaven. Give us today our daily bread… forgive us our debts, as we forgive our debtors.'" },
+  },
+  saint: { name: "St. Matthias", feastType: "US Feast: May 14 · For Inspiration", died: "c. 80", role: "Apostle" },
+  saintInfo: "February 24 is noted in some traditions as an alternate feast of St. Matthias (the U.S. celebrates it May 14). Matthias was chosen by lot to replace Judas among the Twelve. He is a symbol of God's call to those who feel like alternates or replacements — chosen not despite being second, but because of faithfulness.",
+  actConnection: "The Lord's Prayer is fully present-tense. 'Give us today' — not next week. ACT's mindfulness practice is anchored in the same recognition: the only life available to you is happening right now. God's word achieves its end — trust that today is enough.",
+  reflectionPrompts: ["Where does your mind spend most of its time — past, future, or present?", "What would it mean to pray the Our Father slowly, one phrase at a time?", "What does 'daily bread' look like in your life today?"],
+},
+
+{ // Day 8 – Wed 1st Week, Feb 25
+  liturgical: "Wednesday of the First Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Acceptance",
+  quote: "You do not have to fix every feeling. Some feelings simply need room to exist, witnessed without war.",
+  source: "ACT · Experiential Acceptance",
+  readings: {
+    first: { ref: "Jonah 3:1-10", text: "The people of Nineveh believed God; they proclaimed a fast and all of them, great and small, put on sackcloth… When God saw by their actions how they turned from their evil way, he repented of the evil he had threatened to do to them." },
+    psalm: { ref: "Psalm 51:3-4, 12-13, 18-19", text: "A clean heart create for me, God; renew within me a steadfast spirit. Do not drive me from before your face, nor take from me your holy spirit." },
+    gospel: { ref: "Luke 11:29-32", text: "Just as Jonah became a sign to the Ninevites, so will the Son of Man be to this generation." },
+  },
+  saint: { name: "St. Walburga", feastType: "For Inspiration · Not on USCCB Calendar", died: "779", role: "Virgin, Abbess, Missionary" },
+  saintInfo: "Walburga was an English Benedictine nun who traveled to Germany at the invitation of St. Boniface to help evangelize the Germanic peoples. She became abbess of the double monastery of Heidenheim and was known for her healing gifts. Her oil, said to flow from her tomb, has been venerated for over a millennium.",
+  actConnection: "The Ninevites didn't debate whether their situation was fair — they accepted the call to change and acted on it. ACT's acceptance isn't agreement with suffering; it's the willingness to stop fighting reality so you can actually respond to it. Nineveh turned because they stopped defending themselves.",
+  reflectionPrompts: ["What reality in your life have you been refusing to fully face?", "What might open up if you stopped fighting a particular circumstance?", "Where are you being called to 'put on sackcloth' — to sit honestly with your own patterns?"],
+},
+
+{ // Day 9 – Thu 1st Week, Feb 26
+  liturgical: "Thursday of the First Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "Ask, seek, knock — not because God is hiding, but because the searching itself transforms us.",
+  source: "Matthew 7:7 · Committed Action",
+  readings: {
+    first: { ref: "Esther C:12, 14-16, 23-25", text: "My Lord, our King, you alone are God. Help me, who am alone and have no help but you… Save us from the hand of our enemies; turn our mourning into gladness and our sorrows into wholeness." },
+    psalm: { ref: "Psalm 138:1-2, 2-3, 7-8", text: "I give you thanks, LORD, with all my heart… When I cried out, you answered; you strengthened my spirit." },
+    gospel: { ref: "Matthew 7:7-12", text: "Ask and it will be given to you; seek and you will find; knock and the door will be opened to you… If you then, who are wicked, know how to give good gifts to your children, how much more will your heavenly Father give good things to those who ask him." },
+  },
+  saint: { name: "St. Alexander of Alexandria", feastType: "For Inspiration · Not on USCCB Calendar", died: "328", role: "Bishop" },
+  saintInfo: "Alexander was the bishop who presided over the Council of Nicaea (325 AD) and mentored the young Athanasius in defending the full divinity of Christ against the Arian heresy. He chose the harder path of theological integrity when political compromise would have been far easier.",
+  actConnection: "Queen Esther acts before she knows the outcome — a perfect image of ACT's committed action. She approaches the king not knowing if she'll live. Ask, seek, knock: these are all action verbs. Values-driven action doesn't wait for certainty; it moves with the fear, not after it's gone.",
+  reflectionPrompts: ["What are you waiting for before you take an important step?", "Where in your life are you being called to 'knock' even when you're afraid of what's on the other side?", "What would you do today if you knew you were held?"],
+},
+
+{ // Day 10 – Fri 1st Week, Feb 27
+  liturgical: "Friday of the First Week of Lent — Opt. Mem. of Saint Gregory of Narek, Abbot and Doctor of the Church",
+  fast: "Day of abstinence",
+  category: "Faith",
+  actTheme: "Defusion",
+  quote: "God judges by today's turning, not yesterday's record. You are not the sum of your worst moments — only the one who is turning now.",
+  source: "Ezekiel 18:21 · Cognitive Defusion",
+  readings: {
+    first: { ref: "Ezekiel 18:21-28", text: "If the wicked man turns away from all the sins he committed, if he keeps all my statutes and does what is right and just, he shall surely live, he shall not die… Is it my way that is unfair, or rather, are not your ways unfair?" },
+    psalm: { ref: "Psalm 130:1-2, 3-4, 5-7, 7-8", text: "Out of the depths I call to you, LORD; Lord, hear my cry! May your ears be attentive to my cry for mercy." },
+    gospel: { ref: "Matthew 5:20-26", text: "Whoever is angry with his brother will be liable to judgment… Therefore, if you bring your gift to the altar, and there recall that your brother has anything against you, leave your gift there at the altar, go first and be reconciled with your brother." },
+  },
+  saint: { name: "St. Gregory of Narek", feastType: "Optional Commemoration (USCCB)", died: "1003", role: "Monk, Poet, Doctor of the Church" },
+  saintInfo: "Gregory of Narek was an Armenian monk, mystic, and theologian declared a Doctor of the Church by Pope Francis in 2015. His great work, the Book of Lamentations (Matean Voghbergutyan), is a profound series of prayers confronting sin, grief, and longing for God with raw psychological honesty — centuries before modern psychology.",
+  actConnection: "Ezekiel's God makes a striking claim: past sins are not held against the one who turns away from them today. This is cognitive defusion at its most liberating — you are not fused to your history. The wicked person who turns 'shall surely live.' In ACT, defusion means releasing the story 'I am someone who always does this' and recognizing that the present moment is where you actually live and choose.",
+  reflectionPrompts: ["What past failure have you become fused with — treating it as a permanent verdict on who you are?", "Ezekiel says God asks 'Is my way unfair?' Where have you been blaming God or circumstances instead of looking at today's choice?", "What would it mean to simply turn — right now, without waiting to feel worthy?"],
+},
+
+{ // Day 11 – Sat 1st Week, Feb 28
+  liturgical: "Saturday of the First Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Defusion",
+  quote: "Love your enemies. Even the harshest inner critic is not your identity — only a voice passing through.",
+  source: "Matthew 5:44 · Cognitive Defusion",
+  readings: {
+    first: { ref: "Deuteronomy 26:16-19", text: "This day the LORD, your God, commands you to observe these statutes and ordinances. Be careful, then, to observe them with all your heart and with all your soul. Today you are making this agreement with the LORD… and he is agreeing to… set you in praise and renown and glory high above all the nations." },
+    psalm: { ref: "Psalm 119:1-2, 4-5, 7-8", text: "Blessed those whose way is blameless, who walk by the teaching of the LORD. Blessed those who keep his testimonies, who seek him with all their heart." },
+    gospel: { ref: "Matthew 5:43-48", text: "You have heard that it was said, You shall love your neighbor and hate your enemy. But I say to you, love your enemies and pray for those who persecute you… So be perfect, just as your heavenly Father is perfect." },
+  },
+  saint: { name: "Bl. Daniel Brottier", feastType: "For Inspiration · Not on USCCB Calendar", died: "1936", role: "Priest, Missionary" },
+  saintInfo: "Daniel Brottier was a French Holy Ghost priest who served as a chaplain in World War I, witnessing immense suffering, then devoted the rest of his life to caring for abandoned children at the Auteuil orphanage in Paris. He is beatified as a man who loved his enemies — literally and practically — through selfless daily service.",
+  actConnection: "Loving your enemy requires first seeing them as separate from the story you've told about them. Cognitive defusion in ACT works the same way with your inner critic — it is a voice, not a verdict. Jesus doesn't say the enemy doesn't exist; he says don't let the story about them determine your response.",
+  reflectionPrompts: ["Who is your 'enemy' — the person or part of yourself you find hardest to love?", "What story about them could you hold a little more loosely today?", "What would 'praying for' that person or that part of yourself look like?"],
+},
+
+// ── WEEK 2 ───────────────────────────────────────────────────────────────────
+
+{ // Day 12 – 2nd Sunday of Lent, Mar 1
+  liturgical: "Second Sunday of Lent",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Self as Context",
+  quote: "The Transfiguration reminds us: beneath every struggle, beneath every doubt, the light of God's image still shines.",
+  source: "Matthew 17:2 · Self as Context",
+  readings: {
+    first: { ref: "Genesis 12:1-4a", text: "The LORD said to Abram: Go forth from your land, your relatives, and from your father's house to a land that I will show you. I will make of you a great nation… I will bless you… All the communities of the earth shall find blessing in you." },
+    psalm: { ref: "Psalm 33:4-5, 18-19, 20, 22", text: "The LORD's word is true; all his works are trustworthy… But the LORD's eye is on those who fear him, on those who hope for his mercy." },
+    second: { ref: "2 Timothy 1:8b-10", text: "Bear your share of hardship for the gospel with the strength that comes from God. He saved us and called us to a holy life, not according to our works but according to his own design and the grace bestowed on us in Christ Jesus before time began." },
+    gospel: { ref: "Matthew 17:1-9", text: "He was transfigured before them; his face shone like the sun and his clothes became white as light… a bright cloud cast a shadow over them, then from the cloud came a voice that said, 'This is my beloved Son, with whom I am well pleased; listen to him.'" },
+  },
+  saint: { name: "St. David of Wales", feastType: "For Inspiration · Not on USCCB Calendar", died: "c. 589", role: "Bishop, Patron of Wales" },
+  saintInfo: "David (Dewi Sant) is the patron saint of Wales. Known for extraordinary austerity — he drank only water and ate only bread and herbs — and yet was renowned for joy and pastoral warmth. His last words to his community were: 'Be joyful, keep the faith, and do the little things.' He is the saint of faithful small acts.",
+  actConnection: "The Transfiguration reveals what was always true about Jesus — beneath the ordinary, the divine. ACT's 'self as context' teaches that beneath your anxiety, your failures, your story, there is an observing self that is untouched and whole. Abram is called to leave everything — including his identity — and trust that he is held in something larger.",
+  reflectionPrompts: ["What would it mean to glimpse the 'transfigured' version of yourself — the one God sees?", "What must you leave behind, like Abram, to move toward who you are called to be?", "Where do you experience that quiet, observing part of yourself that remains steady?"],
+},
+
+{ // Day 13 – Mon 2nd Week, Mar 2
+  liturgical: "Monday of the Second Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Acceptance",
+  quote: "Be merciful as your Father is merciful. Mercy begins when we stop demanding that life be different.",
+  source: "Luke 6:36 · Acceptance",
+  readings: {
+    first: { ref: "Daniel 9:4b-10", text: "LORD, great and awesome God, you who keep your merciful covenant toward those who love you… Justice, O Lord, is on your side; we are shamefaced even to this day… yours, O LORD, our God, is compassion and forgiveness!" },
+    psalm: { ref: "Psalm 79:8, 9, 11, 13", text: "Do not hold against us the iniquities of our forebears; quickly may your compassion come to us, for we have been brought very low. Help us, God our savior." },
+    gospel: { ref: "Luke 6:36-38", text: "Be merciful, just as your Father is merciful. Stop judging and you will not be judged. Stop condemning and you will not be condemned. Forgive and you will be forgiven… For the measure with which you measure will in return be measured out to you." },
+  },
+  saint: { name: "Bl. Charles the Good", feastType: "For Inspiration · Not on USCCB Calendar", died: "1127", role: "Martyr, Count of Flanders" },
+  saintInfo: "Charles of Denmark (called 'the Good') was Count of Flanders who governed with remarkable justice, protecting the poor from famine by regulating grain prices against profiteers. Murdered in a church by nobles whose corruption he had challenged, he is venerated as a martyr of justice and service to the poor.",
+  actConnection: "Demanding that people or circumstances be different is one of the great sources of suffering in ACT. Mercy — like acceptance — isn't approval; it's a release of the demand that things should have been otherwise. Daniel prays from humility: 'we are shamefaced.' That honest starting point opens the door to receiving mercy too.",
+  reflectionPrompts: ["Where are you withholding mercy — from someone else or yourself?", "What does it feel like to 'stop judging'? What would you have to let go of?", "Practice: for today, when you notice a judgment, simply name it without acting on it."],
+},
+
+{ // Day 14 – Tue 2nd Week, Mar 3
+  liturgical: "Tuesday of the Second Week of Lent — Opt. Mem. of Saint Katharine Drexel, Virgin",
+  fast: null,
+  category: "Faith",
+  actTheme: "Humility",
+  quote: "The greatest among you shall be your servant. Humility is not self-erasure; it is honest, grounded love.",
+  source: "Matthew 23:11 · Values · Humility",
+  readings: {
+    first: { ref: "Isaiah 1:10, 16-20", text: "Hear the word of the LORD… Wash yourselves clean! Put away your misdeeds from before my eyes; cease doing evil; learn to do good. Make justice your aim: redress the wronged, hear the orphan's plea, defend the widow." },
+    psalm: { ref: "Psalm 50:8-9, 16-17, 21, 23", text: "I do not rebuke you for your sacrifices… consider this, you who forget God, lest I attack you with no one to rescue. Whoever offers praise as a sacrifice glorifies me." },
+    gospel: { ref: "Matthew 23:1-12", text: "The greatest among you must be your servant. Whoever exalts himself will be humbled; but whoever humbles himself will be exalted." },
+  },
+  saint: { name: "St. Katharine Drexel", feastType: "Optional Commemoration (US Calendar)", died: "1955", role: "Virgin, Founder" },
+  saintInfo: "Katharine Drexel was a wealthy Philadelphia heiress who gave away her entire fortune — over $20 million — and founded the Sisters of the Blessed Sacrament to serve Black and Native American communities. She opened schools across the South and Southwest at a time of deep racial oppression, modeling Matthew 23 with her life.",
+  actConnection: "Isaiah strips away ritual performance: God isn't impressed by correct sacrifice; God wants justice. In ACT, the question is never 'did I look good?' but 'was I living by what I value?' Katharine Drexel chose the latter radically. True humility, in ACT terms, is living without needing to be seen.",
+  reflectionPrompts: ["Where are you performing virtue rather than living it?", "Katharine gave away her fortune. What would radical service look like in your own life?", "Who are the 'orphan' and 'widow' in your community — those whose pleas go unheard?"],
+},
+
+{ // Day 15 – Wed 2nd Week, Mar 4
+  liturgical: "Wednesday of the Second Week of Lent — Opt. Comm. of Saint Casimir",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "Whoever wishes to be great among you shall be your servant. Greatness and servanthood are not opposites — servanthood is the value that defines greatness.",
+  source: "Matthew 20:26 · Values · Servanthood",
+  readings: {
+    first: { ref: "Jeremiah 18:18-20", text: "Come, let us contrive a plot against Jeremiah… let us not pay attention to any of his words… Heed me, O LORD, and listen to what my adversaries say." },
+    psalm: { ref: "Psalm 31:5-6, 14, 15-16", text: "You will free me from the snare they set for me, for you are my refuge. Into your hands I commend my spirit; you will redeem me, LORD, faithful God." },
+    gospel: { ref: "Matthew 20:17-28", text: "Whoever wishes to be great among you shall be your servant; whoever wishes to be first among you shall be your slave. Just so, the Son of Man did not come to be served but to serve and to give his life as a ransom for many." },
+  },
+  saint: { name: "St. Casimir", feastType: "Optional Commemoration (USCCB)", died: "1484", role: "Prince" },
+  saintInfo: "Casimir of Poland was a prince who refused a military campaign he believed unjust, despite pressure from his father the king, and died young of tuberculosis while devoting himself to prayer and care for the poor. He chose interior integrity over external power — an enduring witness to self as context over role and title.",
+  actConnection: "Jeremiah faces assassination plots; the disciples argue about who is greatest. Both situations reveal the same question: what actually matters to you — your survival, your status, or your values? Jesus answers the disciples not with a lecture but with a declaration of his own values: 'The Son of Man came to serve.' In ACT, values clarification asks us to name what we most want to stand for — and then live it, as Jesus does here, regardless of who is watching or what it costs.",
+  reflectionPrompts: ["What does 'greatness' mean to you — and is that definition serving you?", "Where are you jockeying for position rather than simply serving?", "The Son of Man 'came not to be served but to serve.' What would your life look like if service were your primary value this week?"],
+},
+
+{ // Day 16 – Thu 2nd Week, Mar 5
+  liturgical: "Thursday of the Second Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "The rich man's torment was not wealth — it was forgetting what mattered. Know your values before the silence grows loud.",
+  source: "Luke 16:19 · Values",
+  readings: {
+    first: { ref: "Jeremiah 17:5-10", text: "Cursed is the man who trusts in human beings, who seeks his strength in flesh… Blessed is the man who trusts in the LORD, whose hope is the LORD. He is like a tree planted beside the waters that stretches out its roots to the stream." },
+    psalm: { ref: "Psalm 1:1-2, 3, 4, 6", text: "Blessed is the man who does not walk in the counsel of the wicked… He is like a tree planted near running water, that yields its fruit in due season." },
+    gospel: { ref: "Luke 16:19-31", text: "There was a rich man who dressed in purple garments and fine linen and dined sumptuously each day. And lying at his door was a poor man named Lazarus, covered with sores… 'Son, remember that you received what was good during your lifetime while Lazarus likewise received what was bad.'" },
+  },
+  saint: { name: "St. John Joseph of the Cross", feastType: "For Inspiration · Not on USCCB Calendar", died: "1734", role: "Priest, Franciscan" },
+  saintInfo: "John Joseph of the Cross was a Franciscan from Ischia, Italy, who became Provincial Minister and was known for extreme poverty, penance, and mystical gifts, including reported bilocation and prophecy. He spent 70 years in religious life, the last 40 as a confessor known for exceptional wisdom.",
+  actConnection: "The rich man was not evil; he was simply not paying attention. ACT's values work asks: what matters most — and is your daily life reflecting that? Jeremiah's 'tree planted by the stream' is the image of a life rooted in something that doesn't dry up, nourished from below by values that outlast circumstances.",
+  reflectionPrompts: ["What are you not paying attention to in your life right now?", "Who is your 'Lazarus' — someone you consistently overlook?", "What deep root are you drawing from in difficult seasons?"],
+},
+
+{ // Day 17 – Fri 2nd Week, Mar 6
+  liturgical: "Friday of the Second Week of Lent",
+  fast: "Day of abstinence",
+  category: "Faith",
+  actTheme: "Present Moment",
+  quote: "Joseph was thrown into a pit, then lifted up — the present suffering was not the final word. Remain in this moment.",
+  source: "Genesis 37:28 · Present-Moment Awareness",
+  readings: {
+    first: { ref: "Genesis 37:3-4, 12-13a, 17b-28a", text: "Israel loved Joseph best of all his sons… When his brothers saw that their father loved him best of all his sons, they hated him so much that they would not even greet him… They took Joseph's tunic, slaughtered a goat, and dipped the tunic in the blood." },
+    psalm: { ref: "Psalm 105:16-17, 18-19, 20-21", text: "God called down a famine on the land… He had sent a man ahead of them, Joseph, sold as a slave. His feet were shackled with chains; an iron collar was put on his neck… The king sent and released him; the ruler of peoples set him free." },
+    gospel: { ref: "Matthew 21:33-43, 45-46", text: "The stone that the builders rejected has become the cornerstone; by the Lord has this been done, and it is wonderful in our eyes." },
+  },
+  saint: { name: "Ss. Perpetua & Felicity", feastType: "Feast day Mar 7 · Noted day before", died: "203", role: "Martyrs" },
+  saintInfo: "Perpetua was a young Roman noblewoman and nursing mother; Felicity was her pregnant enslaved companion. Both were martyred in Carthage on March 7 (their USCCB Optional Commemoration). Perpetua's prison diary is one of the earliest Christian writings by a woman. On the morning of their death, Perpetua reportedly said: 'Stand fast in the faith, and love one another.'",
+  actConnection: "Joseph in the pit is the image of present-moment suffering without context. He couldn't see what was coming. ACT invites us to stay with what is, rather than catastrophizing the pit into permanent doom. Perpetua and Felicity show us that presence in suffering — even to the very end — can be a form of witness.",
+  reflectionPrompts: ["What pit are you in right now — and can you stay present in it rather than fleeing into catastrophe?", "How does Perpetua's 'stand fast' land for you today?", "Where in your life is the 'cornerstone' emerging from what was rejected?"],
+},
+
+{ // Day 18 – Sat 2nd Week, Mar 7
+  liturgical: "Saturday of the Second Week of Lent — Opt. Comm. of Saints Perpetua and Felicity, Martyrs",
+  fast: null,
+  category: "ACT",
+  actTheme: "Compassion",
+  quote: "The prodigal son's father ran to meet him. What would it mean to run toward yourself with that same welcome?",
+  source: "Luke 15:20 · Self-Compassion",
+  readings: {
+    first: { ref: "Micah 7:14-15, 18-20", text: "Shepherd your people with your staff… Who is there like you, the God who removes guilt and pardons sin for the remnant of his inheritance? You will cast into the depths of the sea all our sins." },
+    psalm: { ref: "Psalm 103:1-2, 3-4, 9-10, 11-12", text: "He pardons all your sins, heals all your ills, delivers your life from the pit, surrounds you with love and compassion… As far as the east is from the west, so far has he removed our sins from us." },
+    gospel: { ref: "Luke 15:1-3, 11-32", text: "While he was still a long way off, his father caught sight of him, and was filled with compassion. He ran to his son, embraced him and kissed him… 'Let us celebrate with a feast, because this son of mine was dead, and has come to life again.'" },
+  },
+  saint: { name: "Ss. Perpetua & Felicity", feastType: "Optional Commemoration (USCCB)", died: "203", role: "Martyrs" },
+  saintInfo: "Perpetua was a young Roman noblewoman and nursing mother; Felicity was her pregnant enslaved companion. Both were martyred in Carthage on this date. Perpetua's prison diary is one of the earliest Christian writings by a woman. On the morning of their death, Perpetua reportedly said: 'Stand fast in the faith, and love one another.'",
+  actConnection: "The father in the parable doesn't wait. He doesn't rehearse the speech. He runs. In ACT, self-compassion is precisely this: the willingness to move toward your own pain and failure with the same warmth you'd offer someone you love. The elder son represents what happens when compassion is withheld — resentment and isolation.",
+  reflectionPrompts: ["In this story, are you more often the prodigal, the elder brother, or the father?", "What 'far country' have you been in — and what would it mean to come home?", "Practice running toward yourself today: when you fail at something small, offer yourself the father's words: 'Welcome home.'"],
+},
+
+// ── WEEK 3 ───────────────────────────────────────────────────────────────────
+
+{ // Day 19 – 3rd Sunday of Lent, Mar 8
+  liturgical: "Third Sunday of Lent",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Present Moment",
+  quote: "I AM WHO I AM — God speaks in the present tense. Only in this moment can we truly listen.",
+  source: "Exodus 3:14 · Present-Moment Awareness",
+  readings: {
+    first: { ref: "Exodus 17:3-7", text: "In their thirst for water, the people grumbled against Moses… Moses cried out to the LORD, 'What shall I do with this people?'… Strike the rock, and the water will flow from it for the people to drink. Moses did this." },
+    psalm: { ref: "Psalm 95:1-2, 6-7, 8-9", text: "Come, let us sing joyfully to the LORD… Do not harden your hearts as at Meribah, as in the day of Massah in the desert. There your ancestors tested me." },
+    second: { ref: "Romans 5:1-2, 5-8", text: "Therefore, since we have been justified by faith, we have peace with God through our Lord Jesus Christ… Hope does not disappoint, because the love of God has been poured out into our hearts through the Holy Spirit that has been given to us." },
+    gospel: { ref: "John 4:5-42", text: "Jesus said to her, 'Everyone who drinks this water will be thirsty again; but whoever drinks the water I shall give will never thirst; the water I shall give will become in him a spring of water welling up to eternal life.'" },
+  },
+  saint: { name: "St. John of God", feastType: "Feast day Mar 8 · Superseded by Sunday", died: "1550", role: "Religious, Founder" },
+  saintInfo: "John of God was a Portuguese soldier who experienced a dramatic conversion at age 40, devoted himself to caring for the sick and poor of Granada, and founded the Brothers Hospitallers. He is the patron of hospitals, nurses, and the sick. His life demonstrates how conversion can fully redirect a life toward radical service.",
+  actConnection: "The Samaritan woman at the well is a portrait of present-moment encounter. Jesus meets her exactly as she is — her marital history, her thirst, her avoidance — and offers living water. ACT's mindfulness is this: stop running from your own story and let the encounter with what is real begin to transform you.",
+  reflectionPrompts: ["What 'well' do you keep returning to that doesn't satisfy?", "Where are you avoiding the present moment in your own life — rushing to the past or future?", "What would it feel like to be truly met — seen completely — and not condemned?"],
+},
+
+{ // Day 20 – Mon 3rd Week, Mar 9
+  liturgical: "Monday of the Third Week of Lent — Opt. Mem. of Saint Frances of Rome, Religious",
+  fast: null,
+  category: "ACT",
+  actTheme: "Defusion",
+  quote: "No prophet is accepted in his own hometown. Notice when old stories about yourself block fresh grace.",
+  source: "Luke 4:24 · Cognitive Defusion",
+  readings: {
+    first: { ref: "2 Kings 5:1-15b", text: "Naaman was commander of the army of the king of Aram… a capable warrior, but he was a leprosy sufferer. Naaman went away angry… His servants reasoned with him: 'If the prophet told you to do something extraordinary, you would do it. How much more when he said to you, just wash and be clean?'" },
+    psalm: { ref: "Psalm 42:2, 3; 43:3, 4", text: "As the deer longs for streams of water, so my soul longs for you, O God. My soul thirsts for God, the living God. When can I go and see the face of God?" },
+    gospel: { ref: "Luke 4:24-30", text: "Amen, I say to you, no prophet is accepted in his own native place… When the people in the synagogue heard this, they were all filled with fury. They rose up, drove him out of the town…" },
+  },
+  saint: { name: "St. Frances of Rome", feastType: "Optional Commemoration (USCCB)", died: "1440", role: "Religious" },
+  saintInfo: "Frances of Rome was a noblewoman, wife, mother, and mystic who served the poor of Rome during devastating plague and war. Despite great suffering, she founded the Oblates of Tor de' Specchi. She is patron saint of motorists, said to be guided through dangerous streets by her guardian angel.",
+  actConnection: "Naaman almost missed his healing because he had a story about how it should look. In ACT, fusion with our 'scripts' — 'healing should look like this,' 'a prophet should look like that' — blocks us from receiving what is actually offered. Cognitive defusion means loosening our grip on how things must appear.",
+  reflectionPrompts: ["What story are you fused with that might be blocking something good?", "Where are you, like Naaman, insisting the grace come in the form you expect?", "What would it mean to simply 'wash in the Jordan' — do the simple, humble thing asked of you?"],
+},
+
+{ // Day 21 – Tue 3rd Week, Mar 10
+  liturgical: "Tuesday of the Third Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "Not seven times, but seventy-seven times. Forgiveness is not a feeling — it is the committed act of love, offered again and again.",
+  source: "Matthew 18:22 · Committed Action",
+  readings: {
+    first: { ref: "Daniel 3:25, 34-43", text: "We have in our day no prince, prophet, or leader, no burnt offering, sacrifice, oblation, or incense, no place to offer first fruits… But with contrite heart and humble spirit let us be received." },
+    psalm: { ref: "Psalm 25:4-5, 6-7, 8-9", text: "Your ways, O LORD, make known to me; teach me your paths. Guide me in your truth and teach me, for you are God my savior." },
+    gospel: { ref: "Matthew 18:21-35", text: "Peter approached Jesus and asked him, 'Lord, if my brother sins against me, how often must I forgive him? As many as seven times?' Jesus answered, 'I say to you, not seven times but seventy-seven times.'" },
+  },
+  saint: { name: "Forty Martyrs of Sebaste", feastType: "For Inspiration · Not on USCCB Calendar", died: "320", role: "Martyrs" },
+  saintInfo: "Forty Roman soldiers in present-day Turkey refused to sacrifice to pagan gods and were condemned to stand in a freezing lake until they died or recanted. When one broke and ran, a pagan soldier was so moved by the others' courage that he took his place. They are among the most celebrated martyrs of early Christianity.",
+  actConnection: "Forgiveness 'seventy-seven times' is not an emotion — it's a committed action. In ACT, we distinguish between feelings (which we don't choose) and actions (which we do). You may not feel forgiving. You are being invited to act forgivingly anyway, in alignment with your deepest values, even when it costs.",
+  reflectionPrompts: ["Who are you withholding forgiveness from — and what is that costing you?", "Forgiveness is not the same as condoning. Where do you need to distinguish the two?", "What would 'seventy-seven times' look like as a practice rather than a one-time event?"],
+},
+
+{ // Day 22 – Wed 3rd Week, Mar 11
+  liturgical: "Wednesday of the Third Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Values",
+  quote: "Not the smallest letter, not the smallest part of a letter will pass away. What God plants in the heart outlasts every law written on stone.",
+  source: "Matthew 5:18 · Values · Whole-Heartedness",
+  readings: {
+    first: { ref: "Deuteronomy 4:1, 5-9", text: "Now, Israel, hear the statutes and decrees which I am teaching you to observe… observe them carefully, for thus will you give evidence of your wisdom and intelligence to the nations… For what great nation is there that has gods so close to it as the LORD, our God, is to us whenever we call upon him?" },
+    psalm: { ref: "Psalm 147:12-13, 15-16, 19-20", text: "Glorify the LORD, O Jerusalem; praise your God, O Zion… He has proclaimed his word to Jacob, his statutes and his ordinances to Israel." },
+    gospel: { ref: "Matthew 5:17-19", text: "Do not think that I have come to abolish the law or the prophets. I have come not to abolish but to fulfill. Amen, I say to you, until heaven and earth pass away, not the smallest letter or the smallest part of a letter will pass from the law." },
+  },
+  saint: { name: "No USCCB Memorial Today", feastType: "For Inspiration — St. Sophronius of Jerusalem", died: "c. 638", role: "Patriarch, Defender of Orthodoxy" },
+  saintInfo: "Sophronius of Jerusalem was the Patriarch who received the surrender of Jerusalem to Caliph Umar in 637 AD, negotiating protections for Christians and holy sites. A theologian, hymn-writer, and defender of the two natures of Christ, he is remembered in Eastern traditions on this date and offers a model of pastoral courage in the face of loss.",
+  actConnection: "Moses asks Israel to teach the law to their children — not as an external constraint, but as something internalized so deeply it becomes identity. In ACT, values clarification does the same: we move from rules imposed from outside to a lived sense of 'this is who I am and what I stand for.'",
+  reflectionPrompts: ["What values do you most want to pass on — to children, students, or anyone who watches you?", "What does 'loving God with all your heart' mean for a person who is tired and scattered today?", "Where do you feel most fully yourself — most aligned with your deepest values?"],
+},
+
+{ // Day 23 – Thu 3rd Week, Mar 12
+  liturgical: "Thursday of the Third Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Defusion",
+  quote: "A house divided against itself falls. When you are fused with your own suspicions and demands, there is no room for what is actually being offered.",
+  source: "Luke 11:17 · Cognitive Defusion",
+  readings: {
+    first: { ref: "Jeremiah 7:23-28", text: "Listen to my voice; then I will be your God and you shall be my people. Walk in all the ways that I command you, so that you may prosper. But they obeyed not, nor did they pay heed." },
+    psalm: { ref: "Psalm 95:1-2, 6-7, 8-9", text: "Come, let us sing joyfully to the LORD; let us acclaim the rock of our salvation. Let us come into his presence with thanksgiving… Do not harden your hearts." },
+    gospel: { ref: "Luke 11:14-23", text: "Jesus was driving out a demon… Some of them said, 'By the power of Beelzebul, the prince of demons, he drives out demons.' Others, to test him, asked him for a sign from heaven." },
+  },
+  saint: { name: "St. Maximilian of Tebessa", feastType: "For Inspiration · Not on USCCB Calendar", died: "295", role: "Martyr" },
+  saintInfo: "Maximilian was a young North African Christian conscripted into the Roman army who refused to serve, saying 'I cannot serve as a soldier; I am a Christian.' He was executed at age 21. He is venerated as a patron of conscientious objectors and of those who choose values over conformity at great personal cost.",
+  actConnection: "The crowd in the gospel is so fused with their narrative about Jesus — 'he casts out demons by the prince of demons' — that they cannot see what is right in front of them. They demand a sign, but a sign would only give them another story to debate. Psalm 95 names this exactly: 'Do not harden your hearts.' In ACT, cognitive defusion is the practice of loosening our grip on our own interpretations so that reality — and grace — can actually land.",
+  reflectionPrompts: ["What firm narrative about a person or situation might be blocking you from seeing them clearly?", "Where are you demanding 'a sign' rather than working with what is already present?", "What would it feel like to hold your most fixed interpretation a little more loosely today?"],
+},
+
+{ // Day 24 – Fri 3rd Week, Mar 13
+  liturgical: "Friday of the Third Week of Lent",
+  fast: "Day of abstinence",
+  category: "ACT",
+  actTheme: "Values",
+  quote: "Love the Lord your God with all your heart, and your neighbor as yourself. These two are not rules — they are a life's entire direction.",
+  source: "Mark 12:30-31 · Values · The Great Commandment",
+  readings: {
+    first: { ref: "Hosea 14:2-10", text: "Return, O Israel, to the LORD, your God… For in you the orphan finds compassion. I will heal their defection, I will love them freely… I am like a verdant cypress tree — because of me you bear fruit!" },
+    psalm: { ref: "Psalm 81:6-8, 8-9, 10-11, 14, 17", text: "I relieved his shoulder of the burden… In distress you called, and I rescued you… O my people, would you but listen to me!" },
+    gospel: { ref: "Mark 12:28-34", text: "One of the scribes asked him, 'Which is the first of all the commandments?' Jesus replied, 'The first is this: Hear, O Israel! The Lord our God is the Lord alone! You shall love the Lord your God with all your heart… and to love your neighbor as yourself is worth more than all burnt offerings and sacrifices.'" },
+  },
+  saint: { name: "St. Leander of Seville", feastType: "For Inspiration · Not on USCCB Calendar", died: "600", role: "Bishop, Doctor" },
+  saintInfo: "Leander of Seville was Archbishop of Seville, brother of St. Isidore, and a pivotal figure in the conversion of the Visigoths to Catholicism. A close friend of Pope Gregory the Great, he was known for intellectual brilliance grounded in deep humility, writing that it is better to be truly humble than to be seen as great.",
+  actConnection: "The scribe asks the right question: 'Which is the first of all the commandments?' Jesus answers with values, not rules — love, directed wholly toward God and wholly toward neighbor. In ACT, values clarification does exactly this: it cuts through the accumulated list of obligations and asks what matters most at the deepest level. Hosea's God says 'it is love I desire, not sacrifice' — the same distillation. The scribe who understands this is told he is 'not far from the kingdom.'",
+  reflectionPrompts: ["If you had to name the one or two values that most define how you want to live, what would they be?", "Where have you been keeping obligations rather than living from love?", "The scribe 'answered wisely.' What would it mean to bring that same quality of honest clarity to your own values this week?"],
+},
+
+{ // Day 25 – Sat 3rd Week, Mar 14
+  liturgical: "Saturday of the Third Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "One candle does not diminish another. Live your values fully — it does not take anything away from anyone else.",
+  source: "ACT · Values Clarification",
+  readings: {
+    first: { ref: "Hosea 6:1-6", text: "Come, let us return to the LORD… His going forth is as certain as the dawn; he will come to us like the rain, like spring rain that waters the earth. For it is love that I desire, not sacrifice, and knowledge of God rather than burnt offerings." },
+    psalm: { ref: "Psalm 51:3-4, 18-19, 20-21", text: "For you do not desire sacrifice; a burnt offering you would not accept. My sacrifice, O God, is a contrite spirit; a contrite, humbled heart, O God, you will not scorn." },
+    gospel: { ref: "Luke 18:9-14", text: "The Pharisee stood and prayed to himself about himself… But the tax collector stood off at a distance and would not even raise his eyes to heaven but beat his breast and prayed, 'O God, be merciful to me a sinner.' I tell you, the latter went home justified." },
+  },
+  saint: { name: "St. Matilda of Germany", feastType: "For Inspiration · Not on USCCB Calendar", died: "968", role: "Queen" },
+  saintInfo: "Matilda was a German queen, wife of King Henry I, who was renowned for her charitable works — founding convents, hospitals, and schools — and for her extraordinary patience. When her sons turned against her and stripped her wealth, she bore it with acceptance and continued her service. She is patroness of those unjustly accused.",
+  actConnection: "The Pharisee's prayer is entirely comparative — his identity depends on being better than others. ACT clarifies that values are not relative or competitive: love is not diminished by someone else's love. The tax collector's prayer works because it is honest and non-comparative: 'I need mercy.' That's it. That's enough.",
+  reflectionPrompts: ["Where do you measure yourself against others instead of living your own path?", "Try the tax collector's prayer today, slowly: 'O God, be merciful to me.' What do you notice?", "What value in you doesn't require anyone else's failure to be real?"],
+},
+
+// ── WEEK 4 ───────────────────────────────────────────────────────────────────
+
+{ // Day 26 – Laetare Sunday (4th Sunday), Mar 15
+  liturgical: "Fourth Sunday of Lent (Laetare)",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "The man born blind went and washed — and came back seeing. He did not wait for an explanation. He simply acted on what he was told.",
+  source: "John 9:7 · Committed Action",
+  readings: {
+    first: { ref: "1 Samuel 16:1b, 6-7, 10-13a", text: "Not as man sees does God see, because man sees the appearance but the LORD looks into the heart… Samuel poured the anointing oil on him in the midst of his brothers, and from that day on, the spirit of the LORD rushed upon David." },
+    psalm: { ref: "Psalm 23:1-3, 3-4, 5, 6", text: "The LORD is my shepherd; I shall not want. In verdant pastures he gives me repose; beside restful waters he leads me; he refreshes my soul… Even though I walk in the dark valley I fear no evil; for you are at my side." },
+    second: { ref: "Ephesians 5:8-14", text: "You were once darkness, but now you are light in the Lord. Live as children of light… Awake, O sleeper, and arise from the dead, and Christ will give you light." },
+    gospel: { ref: "John 9:1-41", text: "As he passed by, Jesus saw a man blind from birth. His disciples asked him, 'Rabbi, who sinned, this man or his parents?'… 'Neither he nor his parents sinned; it is so that the works of God might be made visible through him.'" },
+  },
+  saint: { name: "St. Louise de Marillac", feastType: "Feast day Mar 15 · Superseded by Sunday", died: "1660", role: "Widow, Co-founder of Daughters of Charity" },
+  saintInfo: "Louise de Marillac co-founded the Daughters of Charity with St. Vincent de Paul to serve the sick poor — a revolutionary concept of non-cloistered women religious. She overcame personal depression and spiritual darkness to build one of the most influential charitable institutions in history. She is patroness of social workers.",
+  actConnection: "The man born blind is given a simple instruction — go, wash — and he acts on it without debate, without demanding an explanation first. This is ACT's committed action in its purest form: movement toward what matters, before certainty arrives, before the outcome is known. Samuel is told to anoint David — the youngest, the overlooked — because God sees the heart. Ephesians says 'live as children of light': not feel like it, not wait until it's comfortable, but live it. The action precedes the feeling.",
+  reflectionPrompts: ["Where are you waiting to understand before you're willing to act?", "Like the blind man, what simple instruction are you being given that you keep complicating?", "What does it mean to 'live as a child of light' in one concrete way today?"],
+},
+
+{ // Day 27 – Mon 4th Week, Mar 16
+  liturgical: "Monday of the Fourth Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "Go — your son will live. The man believed what Jesus said and left. He acted before he had any proof. That is faith as committed action.",
+  source: "John 4:50 · Committed Action",
+  readings: {
+    first: { ref: "Isaiah 65:17-21", text: "Lo, I am about to create new heavens and a new earth; the things of the past shall not be remembered or come to mind. Instead, there shall always be rejoicing and happiness in what I create." },
+    psalm: { ref: "Psalm 30:2, 4, 5-6, 11-12, 13", text: "I will praise you, LORD, for you raised me up… You changed my mourning into dancing; you took off my sackcloth and clothed me with gladness." },
+    gospel: { ref: "John 4:43-54", text: "Jesus said to him, 'Go; your son will live.' The man believed what Jesus said to him and left. While he was on his way back, his servants met him and told him that his boy would live." },
+  },
+  saint: { name: "St. Heribert of Cologne", feastType: "For Inspiration · Not on USCCB Calendar", died: "1021", role: "Archbishop" },
+  saintInfo: "Heribert was Chancellor to Holy Roman Emperor Otto III and later Archbishop of Cologne, known for his fasting, prayer, and extraordinary care for the poor. During a famine he organized relief on a vast scale and was said to have obtained rain through prayer. He is a model of contemplative action.",
+  actConnection: "The royal official does not wait for Jesus to come to the house. He does not ask for a sign. He hears the word — 'your son will live' — and turns around and goes home. That turn is everything. In ACT, committed action is precisely this: moving toward what you value while holding uncertainty with openness, not demanding certainty before you move. Isaiah promises new creation — but the rejoicing comes before the evidence. Psalm 30 celebrates rescue that has already begun.",
+  reflectionPrompts: ["Where in your life are you waiting for proof before you act on something you already know matters?", "What is the 'word' you've been given that you haven't yet trusted enough to turn around and go home on?", "What would taking one concrete step of faith — before the outcome is clear — look like for you today?"],
+},
+
+{ // Day 28 – Tue 4th Week, Mar 17
+  liturgical: "Tuesday of the Fourth Week of Lent — Opt. Mem. of Saint Patrick, Bishop",
+  fast: null,
+  category: "ACT",
+  actTheme: "Defusion",
+  quote: "You are not your shame. You are not your history. You are the one who chooses, again and again, to begin again.",
+  source: "ACT · Cognitive Defusion · Values",
+  readings: {
+    first: { ref: "Ezekiel 47:1-9, 12", text: "The man brought me back to the entrance of the temple, and I saw water flowing out from beneath the threshold of the temple… Wherever the river flows, every sort of living creature that can multiply shall live, and there shall be abundant fish." },
+    psalm: { ref: "Psalm 46:2-3, 5-6, 8-9", text: "God is our refuge and strength, an ever-present help in distress. Thus we do not fear, though earth be shaken and mountains quake… The LORD of hosts is with us; our stronghold is the God of Jacob." },
+    gospel: { ref: "John 5:1-16", text: "'Do you want to be well?' The sick man answered him, 'Sir, I have no one to put me into the pool when the water is stirred up; while I am on my way, someone else gets down there before me.' Jesus said to him, 'Rise, take up your mat, and walk.'" },
+  },
+  saint: { name: "St. Patrick of Ireland", feastType: "Optional Commemoration (USCCB)", died: "c. 461", role: "Bishop, Apostle of Ireland" },
+  saintInfo: "Patrick was a Romano-British Christian kidnapped into slavery in Ireland at 16. After escaping and training as a priest, he returned to the very land of his captivity to evangelize its people — a profound act of defusion from his traumatic past. His Confessio is one of the earliest spiritual autobiographies.",
+  actConnection: "'Do you want to be well?' It is one of the most penetrating questions in the Gospels. The man's answer is a litany of reasons why healing hasn't happened — not a yes. In ACT, cognitive defusion helps us notice when our story about why we can't change has become more compelling than the invitation to actually change.",
+  reflectionPrompts: ["What is your own version of 'I have no one to put me in the pool'?", "Where have you been rehearsing the reasons change is impossible?", "What would a simple 'yes, I want to be well' feel like in your body right now?"],
+},
+
+{ // Day 29 – Wed 4th Week, Mar 18
+  liturgical: "Wednesday of the Fourth Week of Lent — Opt. Mem. of Saint Cyril of Jerusalem, Bishop and Doctor of the Church",
+  fast: null,
+  category: "Faith",
+  actTheme: "Compassion",
+  quote: "Can a mother forget her infant? Even should she forget, I will never forget you. You are held — in your grief, your weariness, your doubt — always held.",
+  source: "Isaiah 49:15 · Self-Compassion",
+  readings: {
+    first: { ref: "Isaiah 49:8-15", text: "Can a mother forget her infant, be without tenderness for the child of her womb? Even should she forget, I will never forget you." },
+    psalm: { ref: "Psalm 145:8-9, 13-14, 17-18", text: "The LORD is gracious and merciful, slow to anger and abounding in love. The LORD is good to all, compassionate toward all your works." },
+    gospel: { ref: "John 5:17-30", text: "Amen, amen, I say to you, the Son can do nothing on his own, but only what he sees the Father doing; for what he does, the Son will do also. For the Father loves the Son and shows him everything that he himself does." },
+  },
+  saint: { name: "St. Cyril of Jerusalem", feastType: "Optional Commemoration (USCCB)", died: "386", role: "Bishop, Doctor of the Church" },
+  saintInfo: "Cyril of Jerusalem was bishop during a tumultuous period of theological controversy. His Catechetical Lectures remain a foundational text for understanding early Christian initiation. Exiled three times for defending orthodoxy, he modeled faithful endurance — staying in his post of service despite great cost.",
+  actConnection: "Isaiah's God cannot forget us 'even should a mother forget' — this is the ground of self-compassion. In ACT, self-compassion isn't self-indulgence; it is recognizing that you are worthy of the same tenderness God offers. Cyril endured exile three times and kept returning to serve — not from bravado, but from rootedness in that love.",
+  reflectionPrompts: ["Where do you find it hardest to believe you are not forgotten?", "What grief are you carrying that needs permission to exist?", "Practice: place your hand on your heart and offer yourself the words Isaiah offers: 'I will never forget you.'"],
+},
+
+{ // Day 30 – Thu 4th Week / St. Joseph, Mar 19
+  liturgical: "Saint Joseph, Spouse of the Blessed Virgin Mary — Solemnity",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "St. Joseph said nothing and did everything. Committed action does not always need words.",
+  source: "Feast of St. Joseph · Committed Action",
+  readings: {
+    first: { ref: "2 Samuel 7:4-5a, 12-14a, 16", text: "The LORD spoke to Nathan and said: '… I will raise up your heir after you, sprung from your loins, and I will make his kingdom firm. He it is who shall build a house for my name. And I will make his royal throne firm forever.'" },
+    psalm: { ref: "Psalm 89:2-3, 4-5, 27, 29", text: "I will sing of your mercy, LORD, forever. With my mouth I will proclaim your fidelity through all ages… I myself make him firstborn, highest of the kings of the earth." },
+    second: { ref: "Romans 4:13, 16-18, 22", text: "It was not through the law that the promise was made to Abraham and his descendants… but through the righteousness that comes from faith… He believed, hoping against hope, that he would become the father of many nations." },
+    gospel: { ref: "Matthew 1:16, 18-21, 24a", text: "Joseph her husband, since he was a righteous man, yet unwilling to expose her to shame, decided to divorce her quietly. Such was his intention when, behold, the angel of the Lord appeared to him in a dream… When Joseph awoke, he did as the angel of the Lord had commanded him." },
+  },
+  saint: { name: "St. Joseph", feastType: "Solemnity", died: "1st century", role: "Husband of Mary, Foster-Father of Jesus, Patron of the Universal Church" },
+  saintInfo: "Joseph is called 'righteous' — a man of integrity who acts from conscience. He speaks not a single word in the Gospels, yet every action he takes is decisive, loving, and obedient. He protects the holy family from Herod, works as a craftsman, and teaches Jesus his trade. He is patron of workers, families, the dying, and the Universal Church.",
+  actConnection: "Joseph's entire spiritual profile in the Gospels is committed action: he is told, and he does. No recorded hesitation, no lengthy deliberation. Abraham 'hoped against hope' and acted. ACT's committed action is precisely this: movement toward what you value, not after feelings resolve, but through them and with them.",
+  reflectionPrompts: ["Where are you waiting to feel ready before acting from your values?", "Joseph's righteousness was quiet and consistent. What would quiet, consistent faithfulness look like in your life this week?", "What dream — what inner sense of calling — are you being asked to act on without seeing the whole path?"],
+},
+
+{ // Day 31 – Fri 4th Week, Mar 20
+  liturgical: "Friday of the Fourth Week of Lent",
+  fast: "Day of abstinence",
+  category: "Faith",
+  actTheme: "Committed Action",
+  quote: "They tried to arrest him, but his hour had not yet come. Trust that your season of flourishing will come too.",
+  source: "John 7:30 · Values · Timing",
+  readings: {
+    first: { ref: "Wisdom 2:1a, 12-22", text: "The wicked said among themselves: 'Let us beset the just one, because he is obnoxious to us… With revilement and torture let us put him to the test that we may have proof of his gentleness and try his patience.'" },
+    psalm: { ref: "Psalm 34:17-18, 19-20, 21, 23", text: "The LORD confronts the evildoers, to destroy remembrance of them from the earth. The LORD is close to the brokenhearted, saves those whose spirit is crushed." },
+    gospel: { ref: "John 7:1-2, 10, 25-30", text: "'Where is he from?' Some of the inhabitants of Jerusalem said, 'Is he not the one they are trying to kill? And look, he is speaking openly and they say nothing to him… Could the authorities have realized that he is the Messiah?'" },
+  },
+  saint: { name: "St. Cuthbert of Lindisfarne", feastType: "For Inspiration · Not on USCCB Calendar", died: "687", role: "Bishop, Hermit" },
+  saintInfo: "Cuthbert was a Northumbrian shepherd who became a monk, hermit, and eventually Bishop of Lindisfarne — one of the most beloved saints of England. He divided his life between solitary contemplation on Inner Farne island and pastoral care of outlying communities, modeling the integration of prayer and action.",
+  actConnection: "The just man in Wisdom is tested precisely because his goodness exposes the dishonesty around him. ACT's work of living by values is not a guarantee of safety — it is a commitment to integrity even when it makes you a target. Jesus moves through his enemies not by power, but because 'his hour had not yet come': the right action at the right time.",
+  reflectionPrompts: ["Where does your integrity make you uncomfortable or exposed?", "What does it mean to act rightly while accepting that the timing is not in your hands?", "The LORD is close to the brokenhearted. Where do you need that closeness today?"],
+},
+
+{ // Day 32 – Sat 4th Week, Mar 21
+  liturgical: "Saturday of the Fourth Week of Lent",
+  fast: null,
+  category: "ACT",
+  actTheme: "Acceptance",
+  quote: "Willingness is not wanting the pain — it is choosing to carry it with open hands rather than clenched fists.",
+  source: "ACT · Willingness · Acceptance",
+  readings: {
+    first: { ref: "Jeremiah 11:18-20", text: "I knew their doings. Yet I, like a trusting lamb led to slaughter, had not realized that they were hatching plots against me… But you, LORD of hosts, O just Judge, searcher of mind and heart, let me witness the vengeance you take on them, for to you I have entrusted my cause." },
+    psalm: { ref: "Psalm 7:2-3, 9-10, 11-12", text: "LORD, my God, in you I take refuge; rescue me from all who pursue me and deliver me… God is a just judge, who rebukes in anger every day." },
+    gospel: { ref: "John 7:40-53", text: "The guards answered, 'Never before has anyone spoken like this one.' So the Pharisees answered them, 'Have you also been deceived?'" },
+  },
+  saint: { name: "St. Nicholas of Flüe", feastType: "For Inspiration · Not on USCCB Calendar", died: "1487", role: "Hermit, Patron of Switzerland" },
+  saintInfo: "Nicholas of Flüe (Brother Klaus) was a Swiss farmer, soldier, and father of ten who at age 50 — with his wife's blessing — withdrew to a hermitage where he lived for 20 years without food, sustained, he said, only by the Eucharist. He became a peacemaker whose counsel ended a Swiss civil war.",
+  actConnection: "Jeremiah is a 'trusting lamb' — not passive, but willing. He doesn't pretend the plots against him aren't real; he holds them with open hands rather than clenched fists. ACT's willingness doesn't mean you approve of your suffering; it means you stop fighting it so that you can keep moving forward.",
+  reflectionPrompts: ["What are you gripping tightly that might release some suffering if you opened your hands?", "Where have you been fighting reality at the cost of your own peace?", "Practice: on your next inhale, clench your fists; on the exhale, open them. What do you notice?"],
+},
+
+// ── WEEK 5 ───────────────────────────────────────────────────────────────────
+
+{ // Day 33 – 5th Sunday of Lent, Mar 22
+  liturgical: "Fifth Sunday of Lent",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Acceptance",
+  quote: "Lazarus, come out. Whatever has died in you is not beyond the reach of the One who weeps at the tomb and commands the stone to be rolled away.",
+  source: "John 11:43 · Acceptance · Willingness",
+  readings: {
+    first: { ref: "Ezekiel 37:12-14", text: "Thus says the Lord GOD: O my people, I will open your graves and have you rise from them, and bring you back to the land of Israel… I will put my spirit in you that you may live, and I will settle you upon your land; thus you shall know that I am the LORD." },
+    psalm: { ref: "Psalm 130:1-2, 3-4, 5-6, 7-8", text: "Out of the depths I call to you, LORD… With the LORD there is mercy, with him is plenteous redemption. And he will redeem Israel from all their sins." },
+    second: { ref: "Romans 8:8-11", text: "If the Spirit of the one who raised Jesus from the dead dwells in you, the one who raised Christ from the dead will give life to your mortal bodies also, through his Spirit dwelling in you." },
+    gospel: { ref: "John 11:1-45", text: "When Jesus saw her weeping and the Jews who had come with her weeping, he became perturbed and deeply troubled, and said, 'Where have you laid him?' They said to him, 'Sir, come and see.' And Jesus wept… 'Lazarus, come out!'" },
+  },
+  saint: { name: "St. Nicholas Owen", feastType: "For Inspiration · Not on USCCB Calendar", died: "1606", role: "Martyr, Jesuit Brother" },
+  saintInfo: "Nicholas Owen was a Jesuit lay brother and master carpenter who built priest-holes — tiny hiding places in English Catholic homes during the persecution under Elizabeth I and James I — saving hundreds of priests. He was eventually caught and tortured to death rather than reveal any hiding place. He is patron of illusionists and those who protect others.",
+  actConnection: "Lazarus comes out of the tomb still bound — and Jesus says 'untie him and let him go.' In ACT, we often experience liberation before we feel free; the grave clothes of old patterns, shame, and avoidance must be actively untied. The first step is acceptance that you have been dead somewhere — and willingness to come when called.",
+  reflectionPrompts: ["What tomb are you in — what part of your life needs resurrection?", "What 'grave clothes' are you still wearing even after receiving grace?", "Jesus wept at the tomb. What would it mean to allow God to grieve with you over what has died?"],
+},
+
+{ // Day 34 – Mon 5th Week, Mar 23
+  liturgical: "Monday of the Fifth Week of Lent — Opt. Mem. of Saint Turibius of Mogrovejo, Bishop",
+  fast: null,
+  category: "ACT",
+  actTheme: "Defusion",
+  quote: "The woman's accusers left one by one. The voices that condemn you are also capable of leaving — let them go.",
+  source: "John 8:9 · Cognitive Defusion",
+  readings: {
+    first: { ref: "Daniel 13:1-9, 15-17, 19-30, 33-62", text: "Susanna groaned and said, 'I am completely trapped. If I yield, it will be my death; if I refuse, I cannot escape your power. Yet it is better for me to fall into your power without guilt than to sin before the Lord.' … The Lord heard her prayer." },
+    psalm: { ref: "Psalm 23:1-3, 3-4, 5, 6", text: "The LORD is my shepherd; I shall not want… Even though I walk in the dark valley I fear no evil, for you are at my side." },
+    gospel: { ref: "John 8:1-11", text: "When they continued asking him, he straightened up and said to them, 'Let the one among you who is without sin be the first to throw a stone at her.' … And in response, they went away one by one, beginning with the elders… 'Neither do I condemn you. Go, and from now on do not sin any more.'" },
+  },
+  saint: { name: "St. Turibius de Mogrovejo", feastType: "Optional Commemoration (USCCB)", died: "1606", role: "Bishop" },
+  saintInfo: "Toribio de Mogrovejo was Archbishop of Lima, Peru, who walked thousands of miles on foot to visit remote indigenous communities, confirmed St. Rose of Lima and St. Martin de Porres, and worked tirelessly against the exploitation of indigenous peoples by colonial powers. His ministry was characterized by radical presence with those on the margins.",
+  actConnection: "The accusers leave 'one by one, beginning with the elders.' In cognitive defusion, the most persuasive, oldest voices tend to be the hardest to release. But Jesus' presence creates space where they can, in fact, leave. The woman walks away not condemned — not because the past didn't happen, but because it doesn't determine her future.",
+  reflectionPrompts: ["What is the oldest accusatory voice in your mind — where did it come from?", "Susanna chose integrity even trapped. Where are you being invited to choose integrity with no guarantee of rescue?", "What would it feel like to hear: 'Neither do I condemn you. Go, and from now on...'?"],
+},
+
+{ // Day 35 – Tue 5th Week, Mar 24
+  liturgical: "Tuesday of the Fifth Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Self as Context",
+  quote: "Before Abraham was, I AM. You too existed before your wounds — that self is still here, still whole, still loved.",
+  source: "John 8:58 · Self as Context",
+  readings: {
+    first: { ref: "Numbers 21:4-9", text: "With their patience worn out by the journey, the people complained against God and Moses… The LORD sent among the people seraph serpents, which bit the people so that many of the Israelites died. Then… Moses prayed for the people, and the LORD said to Moses, 'Make a seraph and mount it on a pole, and whoever looks at it after being bitten will live.'" },
+    psalm: { ref: "Psalm 102:2-3, 16-18, 19-21", text: "LORD, hear my prayer; let my cry come before you. Do not hide your face from me in the day of my distress… That the LORD looked down from the holy heights, viewed the earth from heaven, to attend to the groaning of the prisoner, to release those doomed to die." },
+    gospel: { ref: "John 8:21-30", text: "Jesus said to them again, 'I am going away and you will look for me, and you will die in your sin. Where I am going you cannot come.'… 'When you lift up the Son of Man, then you will realize that I AM, and that I do nothing on my own, but I say only what the Father taught me.'" },
+  },
+  saint: { name: "St. Catherine of Sweden", feastType: "For Inspiration · Not on USCCB Calendar", died: "1381", role: "Virgin, Religious" },
+  saintInfo: "Catherine was the daughter of St. Birgitta of Sweden and her close companion through pilgrimages to Rome and the Holy Land. After her mother's death she worked tirelessly for Birgitta's canonization and led the Bridgettine Order. She maintained her vocation through illness, opposition, and deep grief.",
+  actConnection: "The bronze serpent in Numbers is a strange image: look directly at what wounded you, and you will live. In ACT, this is the logic of defusion and self as context: turning toward your pain with clear eyes — not being consumed by it — is precisely what heals. 'I AM' grounds us in a self that predates and outlasts every wound.",
+  reflectionPrompts: ["What wound in your past are you still avoiding looking at directly?", "What would it mean to 'look at the serpent' — to turn toward it rather than away?", "Is there a version of yourself, beneath all the wounds and stories, that you can sense is still whole?"],
+},
+
+{ // Day 36 – Wed 5th Week / Annunciation, Mar 25
+  liturgical: "The Annunciation of the Lord — Solemnity",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Acceptance",
+  quote: "Mary said, 'Let it be done unto me.' Acceptance is not passive — it is the most courageous yes imaginable.",
+  source: "Luke 1:38 · Acceptance · Willingness",
+  readings: {
+    first: { ref: "Isaiah 7:10-14; 8:10", text: "The Lord himself will give you a sign: the young woman, pregnant and about to bear a son, shall name him Emmanuel — God-with-us." },
+    psalm: { ref: "Psalm 40:7-8, 8-9, 10, 11", text: "Sacrifice and offering you did not desire, but ears open to obedience you gave me. Holocausts and sin-offerings you do not require; then I said, 'See, I come.'" },
+    second: { ref: "Hebrews 10:4-10", text: "It is impossible that the blood of bulls and goats take away sins… 'Behold, I come to do your will, O God'… He takes away the first to establish the second. By this 'will,' we have been consecrated through the offering of the body of Jesus Christ once for all." },
+    gospel: { ref: "Luke 1:26-38", text: "The angel said to her, 'Do not be afraid, Mary, for you have found favor with God. Behold, you will conceive in your womb and bear a son, and you shall name him Jesus.'… Mary said, 'Behold, I am the handmaid of the Lord. May it be done to me according to your word.'" },
+  },
+  saint: { name: "Annunciation of the Lord", feastType: "Solemnity", died: null, role: "The moment God became incarnate in Mary's womb" },
+  saintInfo: "The Annunciation marks the moment when God, through the angel Gabriel, invited a young Jewish woman to become the mother of the Son of God. Mary's 'yes' — her fiat — is the hinge of human history. She responds not with immediate enthusiasm but with honest questioning ('How can this be?') and then total openness. The Church traditionally pauses at the Angelus bell three times daily to commemorate this moment.",
+  actConnection: "Mary's question — 'How can this be?' — is honest, not faithless. ACT teaches us that we can ask hard questions AND still move forward. She doesn't receive certainty before she says yes; she receives presence. Her fiat is acceptance as radical willingness: not 'I understand,' but 'I am open.' This is what ACT calls psychological flexibility at its most profound.",
+  reflectionPrompts: ["What invitation are you sitting with right now that feels too large, too uncertain?", "Mary asked 'how can this be?' and then said yes anyway. Where are you still waiting for the answer to 'how' before you give your yes?", "Practice the Angelus today: pause at morning, noon, and evening and simply say, 'Be it done unto me according to your word.'"],
+},
+
+{ // Day 37 – Thu 5th Week, Mar 26
+  liturgical: "Thursday of the Fifth Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Self as Context",
+  quote: "Before Abraham was, I AM. Your truest self exists before your name, before your history, before every story you've been told about who you are.",
+  source: "John 8:58 · Self as Context",
+  readings: {
+    first: { ref: "Genesis 17:3-9", text: "God spoke to him: 'My covenant with you is this: you are to become the father of a host of nations. No longer shall you be called Abram; your name shall be Abraham, for I am making you the father of a host of nations.'" },
+    psalm: { ref: "Psalm 105:4-5, 6-7, 8-9", text: "Seek the LORD and his might; constantly seek his face. Recall the wondrous deeds he has done… He remembers forever his covenant, the word he commanded for a thousand generations." },
+    gospel: { ref: "John 8:51-59", text: "Jesus said to them, 'Amen, amen, I say to you, whoever keeps my word will never see death.'… 'Your father Abraham rejoiced to see my day; he saw it and was glad.'… Jesus said to them, 'Amen, amen, I say to you, before Abraham came to be, I AM.'" },
+  },
+  saint: { name: "St. Braulio of Saragossa", feastType: "For Inspiration · Not on USCCB Calendar", died: "651", role: "Bishop, Doctor" },
+  saintInfo: "Braulio was Bishop of Saragossa, Spain, and a close friend and collaborator of St. Isidore of Seville. He helped compile the Etymologiae, one of the first encyclopedias of the Western world, and was instrumental in the Fourth Council of Toledo. He represents the integration of intellectual life and pastoral faithfulness.",
+  actConnection: "Jesus says 'before Abraham was, I AM' — an identity that precedes all history and narrative. Genesis gives Abraham a new name, a new identity beyond the one he was born with. In ACT, self as context is the recognition that beneath every label, role, diagnosis, failure, and achievement, there is an observing self that is not those things — a stable 'I' that witnesses them all. 'I AM' is the deepest possible expression of that self: present, unchanged, prior to every story.",
+  reflectionPrompts: ["What names or labels — given to you by others or by yourself — have you confused with your actual identity?", "Abraham was renamed. What old name are you still answering to that no longer fits who you are becoming?", "Sit quietly for a moment and simply notice: beneath all your thoughts about yourself, is there something that is just… here? That is what today's readings point toward."],
+},
+
+{ // Day 38 – Fri 5th Week, Mar 27
+  liturgical: "Friday of the Fifth Week of Lent",
+  fast: "Day of abstinence",
+  category: "ACT",
+  actTheme: "Committed Action",
+  quote: "The truth will set you free — but first it may feel uncomfortable. Act in alignment with your deepest values anyway.",
+  source: "John 8:32 · Committed Action",
+  readings: {
+    first: { ref: "Jeremiah 20:10-13", text: "I hear the whisperings of many… 'Perhaps he will be deceived; then we can overcome him and take our vengeance on him.' But the LORD is with me, like a mighty champion: my persecutors will stumble, they will not triumph." },
+    psalm: { ref: "Psalm 18:2-3, 3-4, 5-6, 7", text: "I love you, LORD, my strength, LORD, my rock, my fortress, my deliverer, My God, my rock of refuge, my shield, my saving horn, my stronghold!" },
+    gospel: { ref: "John 10:31-42", text: "The Jews picked up rocks to stone him… 'Is it not written in your law, I said, 'You are gods'? If it calls them gods to whom the word of God came, and Scripture cannot be set aside, can you say that the one whom the Father has consecrated and sent into the world blasphemes?'" },
+  },
+  saint: { name: "St. Rupert of Salzburg", feastType: "For Inspiration · Not on USCCB Calendar", died: "c. 718", role: "Bishop, Apostle of Bavaria" },
+  saintInfo: "Rupert was the first Bishop of Salzburg and a key evangelizer of the Alpine regions. He founded the Abbey of St. Peter in Salzburg — still active today — and appointed his niece Erentrudis as abbess. He is patron of the city of Salzburg and of salt miners, and represents the patient building of something that outlasts you.",
+  actConnection: "Jeremiah is surrounded by whisperers, but 'the LORD is with me, like a mighty champion.' This is the experience that ACT points toward when it describes committed action: you act from your values not because the conditions are safe, but because the ground beneath you is sturdy enough to act from, regardless. The truth does set you free — but the freedom is on the other side of the discomfort, not before it.",
+  reflectionPrompts: ["What truth about yourself or your situation are you avoiding because it feels too uncomfortable?", "Where does 'the LORD is with me' feel real? Where does it feel abstract?", "What committed action are you being called to take even while surrounded by 'whisperers'?"],
+},
+
+{ // Day 39 – Sat 5th Week, Mar 28
+  liturgical: "Saturday of the Fifth Week of Lent",
+  fast: null,
+  category: "Faith",
+  actTheme: "Acceptance",
+  quote: "I will make them one nation. Scattered, divided, exiled — and yet gathered. Acceptance begins with admitting how fragmented we truly are.",
+  source: "Ezekiel 37:22 · Acceptance · Integration",
+  readings: {
+    first: { ref: "Ezekiel 37:21-28", text: "Thus says the Lord GOD: I will take the Israelites from among the nations to which they have come… I will make them one nation in the land… my servant David shall be their prince forever. I will make with them a covenant of peace; it shall be an everlasting covenant with them." },
+    psalm: { ref: "Jeremiah 31:10, 11-12, 13", text: "Hear the word of the LORD, O nations, proclaim it on distant coasts, and say: He who scattered Israel, now gathers them together; he guards them as a shepherd guards his flock… I will turn their mourning into joy, I will console and gladden them after their sorrows." },
+    gospel: { ref: "John 11:45-56", text: "Caiaphas, who was high priest that year, said to them, 'You know nothing, nor do you consider that it is better for you that one man should die instead of the people, so that the whole nation may not perish.' He did not say this on his own, but since he was high priest for that year, he prophesied that Jesus was going to die for the nation." },
+  },
+  saint: { name: "St. Sixtus III (Pope)", feastType: "For Inspiration · Not on USCCB Calendar", died: "440", role: "Pope" },
+  saintInfo: "Pope Sixtus III built or restored many of Rome's great basilicas following the Vandal sack, including Santa Maria Maggiore with its magnificent 5th-century mosaics celebrating the Theotokos. He worked to restore Church unity after the Nestorian and Pelagian controversies. He is a patron of builders and restorers.",
+  actConnection: "Ezekiel's vision is of a people scattered among nations, brought back and made whole — 'one nation,' one flock, under a covenant of peace. This is what ACT's acceptance makes possible internally: when we stop fighting the fragmented, contradictory parts of ourselves and accept what is actually there, integration becomes possible. The Sanhedrin plots against Jesus, unable to accept what they cannot control. Caiaphas speaks truer than he knows. Acceptance — of reality as it is — is always the precondition for peace.",
+  reflectionPrompts: ["What scattered or divided parts of your own inner life are you refusing to accept as real?", "Where are you, like the Sanhedrin, trying to control something you fundamentally cannot — and what is that costing you?", "Jeremiah's psalm says God will 'turn mourning into joy.' What would it mean to accept your grief or struggle fully, as the first step toward that turning?"],
+},
+
+// ── HOLY WEEK ─────────────────────────────────────────────────────────────────
+
+{ // Day 40 – Palm Sunday, Mar 29
+  liturgical: "Palm Sunday of the Passion of the Lord",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Humility",
+  quote: "He came not on a warhorse but a donkey. The truest power often enters quietly, without fanfare, in love.",
+  source: "Matthew 21:5 · Humility · Values",
+  readings: {
+    first: { ref: "Isaiah 50:4-7", text: "The Lord GOD has given me a well-trained tongue, that I might know how to speak to the weary a word that will rouse them… I have not rebelled, have not turned back. I gave my back to those who beat me, my cheeks to those who plucked my beard; my face I did not shield from buffets and spitting." },
+    psalm: { ref: "Psalm 22:8-9, 17-18, 19-20, 23-24", text: "All who see me mock me; they curl their lips and jeer; they shake their heads at me… They divide my garments among them; for my clothing they cast lots." },
+    second: { ref: "Philippians 2:6-11", text: "Though he was in the form of God… he emptied himself, taking the form of a slave… becoming obedient to the point of death, even death on a cross. Because of this, God greatly exalted him." },
+    gospel: { ref: "Matthew 26:14—27:66 (Passion)", text: "Jesus cried out in a loud voice, 'Eli, Eli, lema sabachthani?' which means, 'My God, my God, why have you forsaken me?'… Jesus cried out again in a loud voice, and gave up his spirit." },
+  },
+  saint: { name: "Bl. Ludovico of Casoria", feastType: "For Inspiration · Not on USCCB Calendar", died: "1885", role: "Priest, Founder" },
+  saintInfo: "Ludovico of Casoria was a Franciscan friar from Naples who founded the Gray Friars and Gray Sisters to serve the poor, sick, and abandoned. He established homes for freed African slaves and for children with disabilities at a time when such work was considered radical. Pope John Paul II beatified him in 1993.",
+  actConnection: "The Philippians hymn is perhaps the most profound description of kenosis — self-emptying — in Scripture. 'He emptied himself' is not loss; it is the ultimate act of values-aligned living. In ACT, genuine flexibility, acceptance, and service require releasing the need to protect the ego-self. The donkey is the symbol of that: accessible, humble, present.",
+  reflectionPrompts: ["What would it mean to enter your week 'on a donkey' — humbly, without performance?", "Where are you clinging to status, comfort, or control that might need to be emptied?", "Jesus' cry from the cross — 'why have you forsaken me?' — is honest prayer. What honest cry do you need to bring to God this Holy Week?"],
+},
+
+{ // Day 41 – Mon Holy Week, Mar 30
+  liturgical: "Monday of Holy Week",
+  fast: null,
+  category: "Faith",
+  actTheme: "Present Moment",
+  quote: "Mary took costly perfume and anointed the feet of Jesus — and the whole house was filled with the fragrance. Total presence is its own kind of prayer.",
+  source: "John 12:3 · Present-Moment Awareness",
+  readings: {
+    first: { ref: "Isaiah 42:1-7", text: "Here is my servant whom I uphold, my chosen one with whom I am pleased, upon whom I have put my spirit; he shall bring forth justice to the nations… A bruised reed he shall not break, and a smoldering wick he shall not quench." },
+    psalm: { ref: "Psalm 27:1-3, 13-14", text: "The LORD is my light and my salvation; whom do I fear? The LORD is my life's refuge; of whom am I afraid? … Wait for the LORD, take courage; be stouthearted, wait for the LORD!" },
+    gospel: { ref: "John 12:1-11", text: "Mary took a liter of costly perfumed oil made from genuine aromatic nard and anointed the feet of Jesus and dried them with her hair; the house was filled with the fragrance of the oil." },
+  },
+  saint: { name: "St. John Climacus", feastType: "For Inspiration · Eastern Rite Only", died: "c. 649", role: "Monk, Abbot" },
+  saintInfo: "John Climacus was a Palestinian monk and later abbot of Sinai whose masterwork The Ladder of Divine Ascent remains one of the great classics of Christian mysticism. The 'ladder' has 30 rungs corresponding to Jesus' 30 hidden years, each step a virtue — from renunciation through to love. It is read in Eastern monasteries throughout Lent.",
+  actConnection: "Mary's anointing of Jesus fills the house with fragrance — a sensory image of total present-moment attention. She is not thinking about the Passion or planning for Passover; she is completely here, completely given. ACT's mindfulness practices aim at exactly this: full contact with the present moment, as an act of love.",
+  reflectionPrompts: ["What would it mean to be as fully present to someone today as Mary was to Jesus?", "'A bruised reed he shall not break' — where are you bruised, and do you trust this gentleness?", "What fragrance — what lingering gift — are you leaving in the rooms of your life?"],
+},
+
+{ // Day 42 – Tue Holy Week, Mar 31
+  liturgical: "Tuesday of Holy Week",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "One of you will betray me. The deepest fidelity is not the absence of fear — it is acting from love despite it.",
+  source: "John 13:21 · Values · Committed Action",
+  readings: {
+    first: { ref: "Isaiah 49:1-6", text: "The LORD called me from birth, from my mother's womb he gave me my name… I am made glorious in the sight of the LORD, and my God is now my strength! It is too little, he says, for you to be my servant… I will make you a light to the nations, that my salvation may reach to the ends of the earth." },
+    psalm: { ref: "Psalm 71:1-2, 3-4, 5-6, 15, 17", text: "In you, LORD, I take refuge… My mouth shall declare your justice, day after day your salvation, though I know not their full measure." },
+    gospel: { ref: "John 13:21-33, 36-38", text: "Reclining at table with his disciples, Jesus was deeply troubled and testified, 'Amen, amen, I say to you, one of you will betray me.'… Peter said to him, 'Master, why can I not follow you now? I will lay down my life for you.' Jesus answered, 'Will you lay down your life for me? Amen, amen, I say to you, the cock will not crow before you deny me three times.'" },
+  },
+  saint: { name: "St. Amos (Prophet)", feastType: "For Inspiration · Not on USCCB Calendar", died: "c. 750 BC", role: "Prophet" },
+  saintInfo: "Amos was a shepherd and dresser of sycamore trees from Tekoa called to prophesy to Israel. He is known for his fierce advocacy for the poor and for justice, crying out against those who 'sell the righteous for silver and the poor for a pair of sandals.' The Eastern Church commemorates him on March 31.",
+  actConnection: "Peter's declaration — 'I will lay down my life for you' — is sincere and will fail. He does not yet know himself. ACT is not about declarations but about the accumulated practice of small acts of alignment. The Servant in Isaiah is made glorious through faithful endurance, not through dramatic vows. Values become real in the ordinary, not the heroic.",
+  reflectionPrompts: ["Where is your 'I will lay down my life' — your deepest declaration of intent — and where does your daily behavior not yet match it?", "Where are you closer to Judas (avoidance, calculation) or Peter (sincere but self-unaware) in your current faith walk?", "What small act of fidelity can you offer today, not as a vow, but as a practice?"],
+},
+
+{ // Day 43 – Wed Holy Week (Spy Wed), Apr 1
+  liturgical: "Wednesday of Holy Week",
+  fast: null,
+  category: "ACT",
+  actTheme: "Values",
+  quote: "The Servant opens his ear each morning and does not rebel. Judas asks 'what will you give me?' The difference between them is not courage — it is values.",
+  source: "Isaiah 50:4-5 · Values · Integrity",
+  readings: {
+    first: { ref: "Isaiah 50:4-9a", text: "Morning after morning he opens my ear that I may hear; and I have not rebelled, have not turned back. I gave my back to those who beat me, my cheeks to those who plucked my beard… I know that I shall not be put to shame. He is near who upholds my right." },
+    psalm: { ref: "Psalm 69:8-10, 21-22, 31, 33-34", text: "For your sake I bear insult, and shame covers my face; I have become an outcast to my brothers, a stranger to my mother's children… I looked for sympathy, but there was none; for comforters, and I found none." },
+    gospel: { ref: "Matthew 26:14-25", text: "Then one of the Twelve, who was called Judas Iscariot, went to the chief priests and said, 'What are you willing to give me if I hand him over to you?'… 'Surely it is not I, Rabbi?' He answered, 'You have said so.'" },
+  },
+  saint: { name: "St. Hugh of Grenoble", feastType: "For Inspiration · Not on USCCB Calendar", died: "1132", role: "Bishop" },
+  saintInfo: "Hugh of Grenoble was appointed bishop at age 27 and served for 52 years, repeatedly trying to resign due to his sense of unworthiness. He is most remembered for welcoming St. Bruno and the first Carthusians to the Grande Chartreuse, which became one of the greatest monasteries in Christian history. His long faithfulness despite feeling inadequate is his defining witness.",
+  actConnection: "Isaiah's Servant and Judas stand in the sharpest possible contrast on this day before the Passion. The Servant is beaten, insulted, and humiliated — and does not turn back, because he knows what he stands for. Judas, facing nothing worse than disappointment, calculates. In ACT, values are most visible not when life is easy but when it is costly. Spy Wednesday asks: when the pressure is real and the price is clear, what do you actually value? What are you willing to pay for?",
+  reflectionPrompts: ["Where in your life right now is the gap between your stated values and your actual choices most visible?", "The Servant 'gave his back to those who beat him' without wavering. What is the costly value you are being asked to hold this week?", "Judas's betrayal began long before tonight. What small compromise in your own life might be quietly growing into something larger?"],
+},
+
+{ // Day 44 – Holy Thursday, Apr 2
+  liturgical: "Thursday of Holy Week (Holy Thursday) — Evening Mass of the Lord's Supper",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Compassion",
+  quote: "He knelt and washed their feet. The most sacred love is the one that stoops, that serves, that does not keep score.",
+  source: "John 13:5 · Compassion · Humility",
+  readings: {
+    first: { ref: "Exodus 12:1-8, 11-14", text: "This day shall be a memorial feast for you, which all your generations shall celebrate with pilgrimage to the LORD, as a perpetual institution." },
+    psalm: { ref: "Psalm 116:12-13, 15-16, 17-18", text: "How can I repay the LORD for all the great good done for me? I will raise the cup of salvation and call on the name of the LORD." },
+    second: { ref: "1 Corinthians 11:23-26", text: "For I received from the Lord what I also handed on to you, that the Lord Jesus, on the night he was handed over, took bread… Do this in remembrance of me." },
+    gospel: { ref: "John 13:1-15", text: "Before the feast of Passover… he loved his own in the world and he loved them to the end… he rose from supper and took off his outer garments. He took a towel and tied it around his waist. Then he poured water into a basin and began to wash the disciples' feet." },
+  },
+  saint: { name: "St. Francis of Paola", feastType: "Feast day Apr 2 · Superseded by Holy Thursday", died: "1507", role: "Hermit, Founder" },
+  saintInfo: "Francis of Paola was an Italian hermit who founded the Minim Friars — calling themselves the 'least' (minimi) of all religious. Known for extraordinary austerity and miraculous gifts, he was summoned to the deathbed of King Louis XI of France and became the king's closest spiritual friend. His motto was Caritas — love.",
+  actConnection: "Jesus 'loved them to the end' — teleis, completely. The foot-washing is not a metaphor; it is the definition. ACT's committed action culminates here: love as a practice, not a feeling — something you do with your hands, kneeling, for the person in front of you. The Eucharist is the same: 'Do this in remembrance of me.' Memory becomes action becomes love.",
+  reflectionPrompts: ["Whose 'feet' could you wash today — who needs your unglamorous, humble service?", "Peter resists the washing. Where do you resist receiving care or help from others?", "'Do this in remembrance of me.' What does it mean to carry this memory into your ordinary week?"],
+},
+
+{ // Day 45 – Good Friday, Apr 3
+  liturgical: "Friday of the Passion of the Lord (Good Friday)",
+  special: true,
+  fast: "Day of fast & abstinence — Mass is not celebrated today",
+  category: "Faith",
+  actTheme: "Acceptance",
+  quote: "It is finished. Not abandoned, not wasted — finished. In the deepest surrender, grace does its most complete work.",
+  source: "John 19:30 · Acceptance · Completion",
+  readings: {
+    first: { ref: "Isaiah 52:13–53:12", text: "He was spurned and avoided by men, a man of suffering, knowing pain… It was our pain that he bore, our sufferings he endured… Through his suffering, my servant shall justify many, and their guilt he shall bear." },
+    psalm: { ref: "Psalm 31:2, 6, 12-13, 15-16, 17, 25", text: "Into your hands I commend my spirit; you will redeem me, LORD, faithful God… Be strong and stouthearted, all you who hope in the LORD." },
+    second: { ref: "Hebrews 4:14-16; 5:7-9", text: "We do not have a high priest who is unable to sympathize with our weaknesses, but one who has similarly been tested in every way, yet without sin… He learned obedience from what he suffered; and when he was made perfect, he became the source of eternal salvation." },
+    gospel: { ref: "John 18:1–19:42", text: "When Jesus had taken the wine, he said, 'It is finished.' And bowing his head, he handed over the spirit." },
+  },
+  saint: { name: "No memorial observed", feastType: "Good Friday — Universal Fast", died: null, role: "Day of the Lord's Passion" },
+  saintInfo: "Good Friday is the only day of the year on which the Church does not celebrate Mass. The Liturgy of the Lord's Passion replaces it — with the reading of the Passion, Veneration of the Cross, and Communion from previously consecrated hosts. All saints' memorials are suspended in reverence for this singular day.",
+  actConnection: "Good Friday is the ultimate act of acceptance — not passive, not resigned, but the full entry into human suffering with eyes open. Hebrews tells us Jesus 'learned obedience from what he suffered' — even the Son of God did not bypass the formation that comes through pain. ACT's deepest teaching is this: you do not have to escape your suffering to live a meaningful life. The cross is not the end of meaning; it is its most complete expression.",
+  reflectionPrompts: ["What cross are you carrying that feels meaningless? Can you sit with it today without needing it to make sense yet?", "'Into your hands I commend my spirit' — can you pray these words slowly, surrendering one specific thing?", "Hebrews says Jesus 'sympathizes with our weaknesses.' What does it mean to bring your specific weakness to the cross today?"],
+},
+
+{ // Day 46 – Holy Saturday, Apr 4
+  liturgical: "Holy Saturday — Easter Vigil",
+  special: true,
+  fast: null,
+  category: "Faith",
+  actTheme: "Present Moment",
+  quote: "In the waiting, in the silence between death and resurrection — this too is holy ground. You are not alone in the in-between.",
+  source: "Holy Saturday · Present Moment · Hope",
+  readings: {
+    first: { ref: "Genesis 1:1–2:2 (Easter Vigil)", text: "In the beginning, when God created the heavens and the earth, the earth was without form or shape, with darkness over the abyss and a mighty wind sweeping over the waters — then God said, 'Let there be light,' and there was light." },
+    psalm: { ref: "Psalm 104:1-2, 5-6, 10, 12, 13-14, 24, 35", text: "Bless the LORD, my soul! LORD, my God, you are great indeed! You are clothed with majesty and splendor, robed in light as with a cloak." },
+    second: { ref: "Romans 6:3-11", text: "Are you unaware that we who were baptized into Christ Jesus were baptized into his death?… If, then, we have died with Christ, we believe that we shall also live with him… Consequently, you too must think of yourselves as being dead to sin and living for God in Christ Jesus." },
+    gospel: { ref: "Matthew 28:1-10", text: "After the sabbath, as the first day of the week was dawning, Mary Magdalene and the other Mary came to see the tomb. And behold, there was a great earthquake; for an angel of the Lord descended from heaven… 'He is not here, for he has been raised just as he said.'" },
+  },
+  saint: { name: "St. Isidore of Seville", feastType: "Feast day Apr 4 · Superseded by Holy Saturday", died: "636", role: "Bishop, Doctor of the Church, Patron of the Internet" },
+  saintInfo: "Isidore of Seville was the last of the great Latin Fathers and author of the Etymologiae — the first encyclopedia in Western history. He presided over the Fourth Council of Toledo and helped preserve classical learning through the Dark Ages. Pope John Paul II proposed him as patron of the Internet in 1997. He died in a final act of public charity.",
+  actConnection: "Holy Saturday is the day without answers, without consolation, without resolution. The disciples did not know what Sunday would bring. ACT's mindfulness asks us to be present to the in-between — to the waiting — without fleeing into premature certainty or collapsing into despair. The women come to the tomb at dawn. They show up. This is enough. The stone has already been rolled away.",
+  reflectionPrompts: ["What 'in-between' are you living in right now — a place of waiting without resolution?", "The women 'came to see the tomb.' Can you simply show up to what feels dead in your life, without forcing a resurrection?", "Baptism, Paul says, is dying and rising with Christ. What has died in you this Lent that is ready to rise?"],
+},
+
+]; // end lentDays
+
+/* Reflection prompts pool — rotated by day of week */
+const promptPools = [
+  "What value did you live today, however imperfectly?",
+  "Where did you practice acceptance — of yourself or others?",
+  "What are you being invited to let go of this Lent?",
+  "Where did you notice God's presence today?",
+  "What thought or feeling are you willing to carry with more gentleness?",
+  "How did you serve someone today, in word, deed, or silence?",
+  "What moment today called you to greater presence?",
+];
+
+/* =============================================
+   STATE
+   ============================================= */
+let darkMode = localStorage.getItem('lm_dark') === 'true';
+let largeText = localStorage.getItem('lm_large') === 'true';
+let calendarOpen = false;
+let previewDay = null; // null = today
+
+/* =============================================
+   HELPERS
+   ============================================= */
+function getDayIndex(date) {
+  const d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+  const start = new Date(LENT_START.getFullYear(), LENT_START.getMonth(), LENT_START.getDate());
+  const diff = Math.round((d - start) / 86400000);
+  return diff; // 0-45 for valid Lent days
+}
+
+function isInLent(date) {
+  const idx = getDayIndex(date);
+  return idx >= 0 && idx <= 45;
+}
+
+function getToday() {
+  return new Date();
+}
+
+function formatDate(dayIndex) {
+  const d = new Date(LENT_START);
+  d.setDate(d.getDate() + dayIndex);
+  return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+function getShortDate(dayIndex) {
+  const d = new Date(LENT_START);
+  d.setDate(d.getDate() + dayIndex);
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function journalKey(dayIndex) {
+  return `lm_journal_${dayIndex}`;
+}
+
+function markVisited(dayIndex) {
+  const visited = JSON.parse(localStorage.getItem('lm_visited') || '[]');
+  if (!visited.includes(dayIndex)) {
+    visited.push(dayIndex);
+    localStorage.setItem('lm_visited', JSON.stringify(visited));
+  }
+}
+
+function getVisited() {
+  return JSON.parse(localStorage.getItem('lm_visited') || '[]');
+}
+
+/* =============================================
+   RENDER
+   ============================================= */
+function buildReadingsHTML(readings, dayIndex) {
+  if (!readings) return '';
+  const items = [];
+  if (readings.first)  items.push({ label: 'First Reading',  ...readings.first });
+  if (readings.psalm)  items.push({ label: 'Responsorial Psalm', ...readings.psalm });
+  if (readings.second) items.push({ label: 'Second Reading', ...readings.second });
+  if (readings.gospel) items.push({ label: 'Gospel',         ...readings.gospel });
+
+  const rows = items.map((r, i) => `
+    <div class="reading-item" id="ri-${dayIndex}-${i}">
+      <button class="reading-header" onclick="toggleReading('ri-${dayIndex}-${i}')" aria-expanded="false">
+        <div class="reading-label-wrap">
+          <span class="reading-type">${r.label}</span>
+          <span class="reading-ref">${r.ref}</span>
+        </div>
+        <span class="reading-chevron">▼</span>
+      </button>
+      <div class="reading-text">
+        ${r.text}
+        <span class="nabre-note">New American Bible, Revised Edition (NABRE) © 2010 Confraternity of Christian Doctrine. Used for personal reflection only.</span>
+      </div>
+    </div>
+  `).join('');
+
+  return `
+    <div class="readings-section">
+      <div class="section-label">Mass Readings</div>
+      <div class="readings-list">${rows}</div>
+    </div>
+  `;
+}
+
+function buildSaintHTML(day) {
+  if (!day.saint) return '';
+  const s = day.saint;
+
+  // Icon
+  const icon = s.feastType && s.feastType.includes('Solemnity') ? '✦'
+             : s.feastType && s.feastType.includes('Feast') ? '✧'
+             : s.feastType && (s.feastType.includes('Martyr') || s.role && s.role.includes('Martyr')) ? '✝'
+             : '☩';
+
+  // Badge classification
+  let badgeClass, badgeLabel;
+  const ft = s.feastType || '';
+  if (ft.includes('Solemnity')) {
+    badgeClass = 'usccb'; badgeLabel = '✦ ' + ft;
+  } else if (ft.includes('Feast day') && ft.includes('Superseded')) {
+    badgeClass = 'superseded'; badgeLabel = '◌ ' + ft;
+  } else if (ft.includes('USCCB') || ft.includes('US Calendar')) {
+    badgeClass = 'usccb'; badgeLabel = '✓ ' + ft;
+  } else if (ft.includes('For Inspiration') || ft.includes('Eastern Rite') || ft.includes('US Feast')) {
+    badgeClass = 'inspiration'; badgeLabel = '✦ ' + ft;
+  } else if (ft.includes('Ash Wednesday') || ft.includes('Good Friday') || ft.includes('Universal Fast')) {
+    badgeClass = 'usccb'; badgeLabel = '✦ ' + ft;
+  } else {
+    badgeClass = 'inspiration'; badgeLabel = ft;
+  }
+
+  const diedStr = s.died ? ` · d. ${s.died}` : '';
+  const sectionLabel = ft.includes('For Inspiration') || ft.includes('Eastern Rite') || ft.includes('US Feast')
+    ? 'Saint for Reflection'
+    : 'Saint of the Day';
+
+  return `
+    <div class="saint-section">
+      <div class="section-label">${sectionLabel}</div>
+      <div class="saint-header">
+        <div class="saint-icon">${icon}</div>
+        <div class="saint-meta">
+          <div class="saint-name">${s.name}</div>
+          <div class="saint-role">${s.role}${diedStr}</div>
+          <span class="saint-type-badge ${badgeClass}">${badgeLabel}</span>
+        </div>
+      </div>
+      <p class="saint-bio">${day.saintInfo}</p>
+    </div>
+  `;
+}
+
+function buildACTHTML(day) {
+  if (!day.actConnection) return '';
+  const prompts = day.reflectionPrompts || [];
+  const safePrompts = prompts.map(p => p.replace(/'/g, '&#39;').replace(/"/g, '&quot;'));
+  return `
+    <div class="act-connection-section">
+      <div class="section-label">ACT Theme · ${day.actTheme}</div>
+      <div class="act-connection-text">${day.actConnection}</div>
+    </div>
+  `;
+}
+
+function renderDay(dayIndex) {
+  const day = lentDays[dayIndex];
+  const dateStr = formatDate(dayIndex);
+  const todayIdx = getDayIndex(getToday());
+  const isToday = dayIndex === todayIdx;
+  const journalEntry = localStorage.getItem(journalKey(dayIndex)) || '';
+
+  if (isToday) markVisited(dayIndex);
+
+  const progressPct = ((dayIndex + 1) / 46 * 100).toFixed(1);
+  const readingsHTML = buildReadingsHTML(day.readings, dayIndex);
+  const saintHTML = buildSaintHTML(day);
+  const actHTML = buildACTHTML(day);
+
+  // Build safe reflection prompts for onclick
+  const allPrompts = day.reflectionPrompts && day.reflectionPrompts.length > 0
+    ? day.reflectionPrompts
+    : [
+        "What value did you live today, however imperfectly?",
+        "Where did you practice acceptance — of yourself or others?",
+        "What are you being invited to let go of this Lent?",
+      ];
+
+  const promptChips = allPrompts.map(p => {
+    const safe = p.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    return `<button class="prompt-chip" onclick="usePrompt('${safe}', ${dayIndex})">${p}</button>`;
+  }).join('');
+
+  const main = document.getElementById('appMain');
+  main.innerHTML = `
+    <!-- PROGRESS -->
+    <div class="progress-section">
+      <div class="progress-meta">
+        <span class="progress-label">Your Lenten Journey</span>
+        <span class="progress-count">Day ${dayIndex + 1} of 46</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" style="width:${progressPct}%"></div>
+      </div>
+    </div>
+
+    <!-- DAY INDICATOR -->
+    <div class="day-indicator">
+      <div class="day-number-wrap">
+        <span class="day-num">${dayIndex + 1}</span>
+        <span class="day-word">Day</span>
+      </div>
+      <div class="day-info">
+        <div class="day-date">${dateStr}</div>
+        <div class="day-liturgical">${day.liturgical}${isToday ? ' · Today' : ''}</div>
+        ${day.fast ? `<div class="fast-badge" style="margin-top:6px;">🌾 ${day.fast}</div>` : ''}
+      </div>
+    </div>
+
+    <!-- QUOTE CARD -->
+    <div class="quote-card">
+      <div class="quote-category">
+        <span class="quote-category-dot"></span>
+        ${day.category}
+      </div>
+      <div class="act-theme">🌿 ${day.actTheme}</div>
+      <span class="quote-mark">"</span>
+      <p class="quote-text">${day.quote}</p>
+      <div class="quote-source">
+        <span class="quote-author"><span>${day.source}</span></span>
+        <button class="share-btn" onclick="shareQuote(${dayIndex})">
+          <span>↗</span> Share
+        </button>
+      </div>
+    </div>
+
+    <!-- MASS READINGS -->
+    ${readingsHTML}
+
+    <!-- SAINT OF THE DAY -->
+    ${saintHTML}
+
+    <!-- ACT CONNECTION -->
+    ${actHTML}
+
+    <!-- REFLECTION PROMPTS -->
+    <div class="prompts-section">
+      <div class="section-label">Reflection Prompts</div>
+      <div class="prompts-list">${promptChips}</div>
+    </div>
+
+    <!-- JOURNAL -->
+    <div class="journal-section">
+      <div class="section-label">Your Reflection — Day ${dayIndex + 1}</div>
+      <textarea
+        class="journal-textarea"
+        id="journalEntry"
+        placeholder="Begin writing... your words are only for you."
+        aria-label="Daily reflection journal"
+      >${journalEntry}</textarea>
+      <div class="journal-footer">
+        <div>
+          <div class="journal-meta" id="charCount">${journalEntry.length} characters</div>
+          <button class="ambient-btn" id="ambientBtn" onclick="toggleAmbient()">🔔 Bells</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span class="save-confirm" id="saveConfirm">✓ Saved</span>
+          <button class="save-btn" onclick="saveJournal(${dayIndex})">Save Reflection</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Bind char count
+  document.getElementById('journalEntry').addEventListener('input', function() {
+    document.getElementById('charCount').textContent = this.value.length + ' characters';
+  });
+
+  // Keep nav in sync
+  if (typeof updateNav === 'function') updateNav();
+}
+
+function toggleReading(id) {
+  const item = document.getElementById(id);
+  if (!item) return;
+  const isOpen = item.classList.toggle('open');
+  const btn = item.querySelector('.reading-header');
+  if (btn) btn.setAttribute('aria-expanded', isOpen);
+}
+
+function renderOutsideLent() {
+  const todayIdx = getDayIndex(getToday());
+  const isBeforeLent = todayIdx < 0;
+  const daysUntil = isBeforeLent ? -todayIdx : 0;
+
+  document.getElementById('appMain').innerHTML = `
+    <div class="outside-lent">
+      <div class="outside-lent-icon">✝</div>
+      <h2>${isBeforeLent ? 'Lent Begins Soon' : 'Easter Has Come'}</h2>
+      <p>${isBeforeLent
+        ? `Lent 2026 begins on Ash Wednesday, <strong>February 18</strong> — ${daysUntil} day${daysUntil !== 1 ? 's' : ''} away. The season of grace is on its way.`
+        : `Easter has arrived! The Lenten journey of 2026 is complete. Return each year as a new season of grace begins.`
+      }</p>
+      <button class="preview-btn" onclick="previewLent()">Preview Lenten Reflections</button>
+    </div>
+  `;
+}
+
+/* =============================================
+   CALENDAR
+   ============================================= */
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  const todayIdx = getDayIndex(getToday());
+  const visited = getVisited();
+  const journalDays = [];
+  for (let i = 0; i < 46; i++) {
+    if (localStorage.getItem(journalKey(i))) journalDays.push(i);
+  }
+
+  grid.innerHTML = '';
+  for (let i = 0; i < 46; i++) {
+    const d = lentDays[i];
+    const btn = document.createElement('button');
+    let cls = 'cal-day';
+    if (i === todayIdx) cls += ' today';
+    if (d.special) cls += ' special';
+    if (journalDays.includes(i)) cls += ' has-entry';
+    btn.className = cls;
+    btn.setAttribute('aria-label', `Day ${i+1}: ${d.liturgical}`);
+    btn.innerHTML = `
+      <span class="cal-day-num">${i + 1}</span>
+      <span class="cal-day-date">${getShortDate(i)}</span>
+      <span class="cal-day-liturgical">${d.liturgical}</span>
+    `;
+    btn.addEventListener('click', () => {
+      previewDay = i;
+      renderDay(i);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    grid.appendChild(btn);
+  }
+}
+
+/* =============================================
+   ACTIONS
+   ============================================= */
+function saveJournal(dayIndex) {
+  const val = document.getElementById('journalEntry').value;
+  localStorage.setItem(journalKey(dayIndex), val);
+  markVisited(dayIndex);
+  renderCalendar();
+  updateExportSubtitle();
+  const confirm = document.getElementById('saveConfirm');
+  confirm.classList.add('show');
+  setTimeout(() => confirm.classList.remove('show'), 2000);
+}
+
+function usePrompt(prompt, dayIndex) {
+  const ta = document.getElementById('journalEntry');
+  if (ta.value && !ta.value.endsWith('\n')) ta.value += '\n\n';
+  ta.value += prompt + '\n';
+  ta.focus();
+  document.getElementById('charCount').textContent = ta.value.length + ' characters';
+}
+
+function shareQuote(dayIndex) {
+  const day = lentDays[dayIndex];
+  const text = `"${day.quote}" — ${day.source} | Lenten Mindfulness Day ${dayIndex + 1}`;
+  if (navigator.share) {
+    navigator.share({ text, title: 'Lenten Mindfulness' }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('Quote copied to clipboard!'));
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function updateExportSubtitle() {
+  let count = 0;
+  for (let i = 0; i < 46; i++) {
+    const val = localStorage.getItem(journalKey(i));
+    if (val && val.trim()) count++;
+  }
+  const subtitle = document.getElementById('exportSubtitle');
+  const btn = document.getElementById('exportBtn');
+  if (!subtitle) return;
+  if (count === 0) {
+    subtitle.textContent = 'No journal entries saved yet.';
+    btn.disabled = true;
+  } else {
+    subtitle.textContent = `${count} of 46 day${count !== 1 ? 's' : ''} with saved reflections.`;
+    btn.disabled = false;
+  }
+}
+
+function exportJournal() {
+  if (typeof window.jspdf === 'undefined') {
+    showToast('PDF library not loaded yet — please try again.');
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const year = 2026;
+
+  // Collect entries first
+  const entries = [];
+  for (let i = 0; i < 46; i++) {
+    const val = localStorage.getItem(journalKey(i));
+    if (!val || !val.trim()) continue;
+    const day = lentDays[i];
+    const d = new Date(LENT_START);
+    d.setDate(d.getDate() + i);
+    entries.push({ dayIndex: i, day, text: val.trim(), date: d });
+  }
+
+  if (entries.length === 0) {
+    showToast('No entries to export yet.');
+    return;
+  }
+
+  const doc = new jsPDF({ unit: 'pt', format: 'letter' });
+  const pageW = doc.internal.pageSize.getWidth();
+  const pageH = doc.internal.pageSize.getHeight();
+  const marginL = 54;
+  const marginR = 54;
+  const marginT = 60;
+  const marginB = 60;
+  const contentW = pageW - marginL - marginR;
+
+  // Color palette
+  const purple = [92, 61, 110];
+  const gold   = [184, 147, 42];
+  const dark   = [44, 35, 24];
+  const muted  = [120, 100, 80];
+  const light  = [247, 243, 237];
+
+  // ── Helper: wrap text to lines ────────────────────────────────────────
+  function wrapText(text, maxWidth) {
+    // Clean unsupported chars for built-in fonts
+    const clean = text.replace(/[^\x20-\x7E\n]/g, ch => {
+      const map = { '\u2014': '--', '\u2013': '-', '\u2018': "'", '\u2019': "'",
+                    '\u201C': '"',  '\u201D': '"', '\u2026': '...', '\u00B7': '.',
+                    '\u00A9': '(c)', '\u00E1': 'a', '\u00FC': 'u', '\u271D': '+',
+                    '\u2191': '^', '\u2192': '->', '\u2713': 'v', '\u2714': 'v' };
+      return map[ch] || '';
+    });
+    const paragraphs = clean.split('\n');
+    const result = [];
+    for (const para of paragraphs) {
+      if (!para.trim()) { result.push(''); continue; }
+      const words = para.split(' ');
+      let line = '';
+      for (const word of words) {
+        const test = line ? line + ' ' + word : word;
+        if (doc.getTextWidth(test) <= maxWidth) {
+          line = test;
+        } else {
+          if (line) result.push(line);
+          line = word;
+        }
+      }
+      if (line) result.push(line);
+    }
+    return result;
+  }
+
+  // ── Helper: add text block, returns new Y ────────────────────────────
+  function addText(text, x, y, opts = {}) {
+    const { size = 11, color = dark, style = 'normal', maxW = contentW, lineH = 1.45 } = opts;
+    doc.setFontSize(size);
+    doc.setTextColor(...color);
+    doc.setFont('helvetica', style);
+    const lines = wrapText(text, maxW);
+    const lh = size * lineH;
+    for (const line of lines) {
+      if (y + lh > pageH - marginB) { doc.addPage(); y = marginT; drawPageFooter(); }
+      doc.text(line, x, y);
+      y += lh;
+    }
+    return y;
+  }
+
+  // ── Helper: horizontal rule ───────────────────────────────────────────
+  function drawRule(y, color = [220, 210, 200], thickness = 0.5) {
+    doc.setDrawColor(...color);
+    doc.setLineWidth(thickness);
+    doc.line(marginL, y, pageW - marginR, y);
+    return y + 10;
+  }
+
+  // ── Page footer ───────────────────────────────────────────────────────
+  function drawPageFooter(dayLabel = '') {
+    const pg = doc.internal.getCurrentPageInfo().pageNumber;
+    doc.setFontSize(8);
+    doc.setTextColor(...muted);
+    doc.setFont('helvetica', 'normal');
+    const leftText = dayLabel
+      ? `Lenten Mindfulness Journal 2026  .  ${dayLabel}`
+      : 'Lenten Mindfulness Journal 2026';
+    doc.text(leftText, marginL, pageH - 28);
+    doc.text(`${pg}`, pageW - marginR, pageH - 28, { align: 'right' });
+    doc.setDrawColor(...[220, 210, 200]);
+    doc.setLineWidth(0.4);
+    doc.line(marginL, pageH - 38, pageW - marginR, pageH - 38);
+  }
+
+  // ── COVER PAGE ────────────────────────────────────────────────────────
+  // Background tint
+  doc.setFillColor(...light);
+  doc.rect(0, 0, pageW, pageH, 'F');
+
+  // Purple top bar
+  doc.setFillColor(...purple);
+  doc.rect(0, 0, pageW, 8, 'F');
+
+  // Gold accent bar
+  doc.setFillColor(...gold);
+  doc.rect(0, 8, pageW, 3, 'F');
+
+  // Cross symbol
+  doc.setFontSize(36);
+  doc.setTextColor(...purple);
+  doc.setFont('helvetica', 'bold');
+  doc.text('+', pageW / 2, 130, { align: 'center' });
+
+  // Title
+  doc.setFontSize(28);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(...purple);
+  doc.text('Lenten Mindfulness', pageW / 2, 180, { align: 'center' });
+
+  doc.setFontSize(14);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(...gold);
+  doc.text('A Season of Grace', pageW / 2, 204, { align: 'center' });
+
+  // Subtitle line
+  doc.setDrawColor(...gold);
+  doc.setLineWidth(1);
+  doc.line(pageW / 2 - 60, 220, pageW / 2 + 60, 220);
+
+  doc.setFontSize(12);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(...muted);
+  doc.text(`Lent ${year}  .  February 18 - April 4`, pageW / 2, 244, { align: 'center' });
+
+  // Stats box
+  const boxX = pageW / 2 - 110;
+  const boxY = 290;
+  doc.setFillColor(255, 255, 255);
+  doc.setDrawColor(...[210, 195, 175]);
+  doc.setLineWidth(0.75);
+  doc.roundedRect(boxX, boxY, 220, 80, 8, 8, 'FD');
+
+  doc.setFontSize(32);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(...purple);
+  doc.text(`${entries.length}`, pageW / 2, boxY + 44, { align: 'center' });
+
+  doc.setFontSize(10);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(...muted);
+  doc.text(`reflection${entries.length !== 1 ? 's' : ''} recorded`, pageW / 2, boxY + 62, { align: 'center' });
+
+  // Generated date
+  const genDate = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+  doc.setFontSize(9);
+  doc.setTextColor(...muted);
+  doc.text(`Generated ${genDate}`, pageW / 2, 420, { align: 'center' });
+
+  // Bottom note
+  doc.setFontSize(8.5);
+  doc.setTextColor(...muted);
+  doc.text('These reflections are personal and private.', pageW / 2, pageH - 90, { align: 'center' });
+  doc.text('This journal does not replace spiritual direction or professional care.', pageW / 2, pageH - 74, { align: 'center' });
+
+  // Purple bottom bar
+  doc.setFillColor(...purple);
+  doc.rect(0, pageH - 8, pageW, 8, 'F');
+
+  // ── ENTRY PAGES ───────────────────────────────────────────────────────
+  for (const { dayIndex, day, text, date } of entries) {
+    doc.addPage();
+    drawPageFooter(`Day ${dayIndex + 1}`);
+
+    // Purple left accent bar
+    doc.setFillColor(...purple);
+    doc.rect(marginL, marginT, 3, 60, 'F');
+
+    let y = marginT;
+    const indentX = marginL + 14;
+    const indentW = contentW - 14;
+
+    // Main title: "Day 1 — Lenten Journal Reflection"
+    doc.setFontSize(18);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...purple);
+    doc.text(`Day ${dayIndex + 1} -- Lenten Journal Reflection`, indentX, y + 20);
+
+    // Date line
+    const dateStr = date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...gold);
+    doc.text(dateStr, indentX, y + 36);
+
+    // Liturgical subtitle
+    doc.setFontSize(9);
+    doc.setFont('helvetica', 'italic');
+    doc.setTextColor(...muted);
+    const litLines = wrapText(day.liturgical, indentW);
+    let ly = y + 50;
+    for (const l of litLines) {
+      doc.text(l, indentX, ly);
+      ly += 13;
+    }
+    y = Math.max(ly, y + 60) + 8;
+
+    // Thin gold rule
+    y = drawRule(y, gold, 0.75);
+    y += 6;
+
+    // Quote block
+    doc.setFillColor(250, 247, 242);
+    const quoteLines = wrapText('"' + day.quote + '"', indentW - 20);
+    const quoteH = quoteLines.length * 15 + 20;
+    if (y + quoteH > pageH - marginB) { doc.addPage(); y = marginT; drawPageFooter(`Day ${dayIndex + 1}`); }
+    doc.roundedRect(indentX, y, indentW, quoteH, 4, 4, 'F');
+
+    doc.setFontSize(10);
+    doc.setFont('helvetica', 'italic');
+    doc.setTextColor(...dark);
+    let qy = y + 14;
+    for (const ql of quoteLines) {
+      doc.text(ql, indentX + 10, qy);
+      qy += 15;
+    }
+    y += quoteH + 4;
+
+    // Source attribution
+    doc.setFontSize(8.5);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...muted);
+    const srcClean = ('- ' + day.source).replace(/[^\x20-\x7E]/g, ch => {
+      const m = {'\u00B7':'.','\u2014':'--','\u2013':'-'}; return m[ch]||'';
+    });
+    doc.text(srcClean, indentX + 10, y + 10);
+    y += 26;
+
+    // Reflection label
+    doc.setFontSize(8);
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...purple);
+    doc.text('REFLECTION', indentX, y);
+    y = drawRule(y + 10, [200, 188, 175], 0.4);
+    y += 4;
+
+    // Reflection body
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(...dark);
+    const reflLines = wrapText(text, indentW);
+    const lh = 16;
+    for (const line of reflLines) {
+      if (y + lh > pageH - marginB) { doc.addPage(); y = marginT; drawPageFooter(`Day ${dayIndex + 1}`); }
+      doc.text(line || '', indentX, y);
+      y += lh;
+    }
+  }
+
+  // ── Save ──────────────────────────────────────────────────────────────
+  const firstDay = entries[0].dayIndex + 1;
+  const lastDay  = entries[entries.length - 1].dayIndex + 1;
+  const filename = entries.length === 1
+    ? `Day-${firstDay}-Lenten-Journal-Reflection.pdf`
+    : `Day-${firstDay}-through-Day-${lastDay}-Lenten-Journal-Reflections.pdf`;
+  doc.save(filename);
+  showToast(`Downloaded ${entries.length} reflection${entries.length !== 1 ? 's' : ''} as PDF`);
+}
+
+function previewLent() {
+  previewDay = 0;
+  renderDay(0);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+let ambientActive = false;
+let ambientCtx = null;
+let ambientNodes = [];
+
+function toggleAmbient() {
+  const btn = document.getElementById('ambientBtn');
+  if (!ambientActive) {
+    try {
+      ambientCtx = new (window.AudioContext || window.webkitAudioContext)();
+      // Gentle bell-like tones using oscillators
+      function playBell(freq, time, duration) {
+        const osc = ambientCtx.createOscillator();
+        const gain = ambientCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0, time);
+        gain.gain.linearRampToValueAtTime(0.08, time + 0.01);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+        osc.connect(gain);
+        gain.connect(ambientCtx.destination);
+        osc.start(time);
+        osc.stop(time + duration);
+      }
+      // Soft chime pattern
+      const now = ambientCtx.currentTime;
+      const chime = [523.25, 659.25, 783.99, 1046.5];
+      chime.forEach((f, i) => playBell(f, now + i * 0.35, 2.5));
+      ambientActive = true;
+      btn.textContent = '🔔 Playing...';
+      btn.classList.add('active');
+      setTimeout(() => {
+        ambientActive = false;
+        btn.textContent = '🔔 Bells';
+        btn.classList.remove('active');
+      }, 3000);
+    } catch(e) {
+      showToast('Audio not available in this browser');
+    }
+  }
+}
+
+/* =============================================
+   SETTINGS
+   ============================================= */
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', darkMode ? 'dark' : '');
+  document.getElementById('darkModeBtn').classList.toggle('active', darkMode);
+  document.getElementById('darkModeBtn').textContent = darkMode ? '☀' : '☽';
+}
+
+function applyLargeText() {
+  document.documentElement.setAttribute('data-large-text', largeText ? 'true' : 'false');
+  document.getElementById('largeTextBtn').classList.toggle('active', largeText);
+}
+
+document.getElementById('darkModeBtn').addEventListener('click', () => {
+  darkMode = !darkMode;
+  localStorage.setItem('lm_dark', darkMode);
+  applyTheme();
+});
+
+document.getElementById('largeTextBtn').addEventListener('click', () => {
+  largeText = !largeText;
+  localStorage.setItem('lm_large', largeText);
+  applyLargeText();
+});
+
+/* Calendar toggle */
+document.getElementById('calendarToggle').addEventListener('click', function() {
+  calendarOpen = !calendarOpen;
+  this.classList.toggle('open', calendarOpen);
+  this.setAttribute('aria-expanded', calendarOpen);
+  document.getElementById('calendarDrawer').classList.toggle('open', calendarOpen);
+});
+
+/* =============================================
+   NAV BAR
+   ============================================= */
+function updateNav() {
+  const todayIdx = getDayIndex(getToday());
+  const currentIdx = previewDay !== null ? previewDay : (isInLent(getToday()) ? todayIdx : 0);
+
+  // Day label
+  const label = document.getElementById('navDayLabel');
+  if (label) label.textContent = `Day ${currentIdx + 1} · ${getShortDate(currentIdx)}`;
+
+  // Prev/next arrows
+  const prev = document.getElementById('navPrev');
+  const next = document.getElementById('navNext');
+  if (prev) prev.disabled = currentIdx <= 0;
+  if (next) next.disabled = currentIdx >= 45;
+
+  // Today button
+  const todayBtn = document.getElementById('navTodayBtn');
+  if (todayBtn) {
+    const isToday = currentIdx === todayIdx && isInLent(getToday());
+    todayBtn.classList.toggle('is-today', isToday);
+  }
+
+  // Week select: pick closest week start
+  const weekStarts = [0, 7, 14, 21, 28, 39];
+  const sel = document.getElementById('navWeekSelect');
+  if (sel) {
+    let best = 0;
+    for (const ws of weekStarts) {
+      if (currentIdx >= ws) best = ws;
+    }
+    sel.value = String(best);
+  }
+}
+
+function navDay(delta) {
+  const todayIdx = getDayIndex(getToday());
+  const currentIdx = previewDay !== null ? previewDay : (isInLent(getToday()) ? todayIdx : 0);
+  const next = Math.max(0, Math.min(45, currentIdx + delta));
+  previewDay = next;
+  renderDay(next);
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navToToday() {
+  const todayIdx = getDayIndex(getToday());
+  if (!isInLent(getToday())) { showToast('Lent runs Feb 18 – Apr 4, 2026'); return; }
+  previewDay = todayIdx;
+  renderDay(todayIdx);
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function navToWeek(startIndex) {
+  const idx = parseInt(startIndex, 10);
+  previewDay = idx;
+  renderDay(idx);
+  updateNav();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function switchTab(tab) {
+  // Update tab active states
+  ['reflection', 'calendar', 'journal'].forEach(t => {
+    const el = document.getElementById('tab' + t.charAt(0).toUpperCase() + t.slice(1));
+    if (el) { el.classList.toggle('active', t === tab); el.setAttribute('aria-selected', t === tab); }
+  });
+
+  if (tab === 'reflection') {
+    // Just show current day normally
+    const todayIdx = getDayIndex(getToday());
+    const idx = previewDay !== null ? previewDay : (isInLent(getToday()) ? todayIdx : 0);
+    renderDay(idx);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else if (tab === 'calendar') {
+    // Open the calendar drawer and scroll to it
+    const drawer = document.getElementById('calendarDrawer');
+    const toggle = document.getElementById('calendarToggle');
+    if (!calendarOpen) {
+      calendarOpen = true;
+      toggle.classList.add('open');
+      toggle.setAttribute('aria-expanded', 'true');
+      drawer.classList.add('open');
+    }
+    setTimeout(() => toggle.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  } else if (tab === 'journal') {
+    // Scroll to the journal textarea
+    setTimeout(() => {
+      const journal = document.getElementById('journalEntry');
+      if (journal) journal.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 50);
+  }
+}
+
+/* =============================================
+   INIT
+   ============================================= */
+function init() {
+  applyTheme();
+  applyLargeText();
+
+  const today = getToday();
+  const todayIdx = getDayIndex(today);
+
+  if (isInLent(today)) {
+    renderDay(todayIdx);
+  } else {
+    renderOutsideLent();
+  }
+
+  renderCalendar();
+  updateExportSubtitle();
+  updateNav();
+}
+
+init();
+</script>
+</body>
+</html>
